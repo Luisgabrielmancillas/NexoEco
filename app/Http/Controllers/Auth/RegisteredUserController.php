@@ -49,7 +49,7 @@ class RegisteredUserController extends Controller
         } catch (RuntimeException $exception) {
             report($exception);
             throw ValidationException::withMessages([
-                'nombre_completo' => 'No fue posible completar el registro. Intenta nuevamente.',
+                'nombre_completo' => 'No fue posible completar el registro. Intente nuevamente.',
             ]);
         }
 

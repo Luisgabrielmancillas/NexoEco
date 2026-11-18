@@ -17,8 +17,8 @@ class EnsureActiveAccount
             $request->session()->regenerateToken();
 
             return $request->expectsJson()
-                ? response()->json(['message' => 'Tu cuenta está desactivada.'], 401)
-                : redirect()->route('login')->withErrors(['email' => 'Tu cuenta está desactivada. Contacta con el administrador.']);
+                ? response()->json(['message' => 'Su cuenta está desactivada.'], 401)
+                : redirect()->route('login')->withErrors(['email' => 'Su cuenta está desactivada. Contacte con el administrador.']);
         }
 
         return $next($request);

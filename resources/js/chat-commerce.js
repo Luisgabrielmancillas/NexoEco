@@ -47,7 +47,7 @@ export function initializeChatCommerce() {
                 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
                 ...options.headers,
             } }).catch((error) => {
-                throw new Error(error.name === 'TimeoutError' ? 'La conexión tardó demasiado. Intenta de nuevo; tu borrador sigue aquí.' : 'No pudimos conectar. Revisa tu conexión e intenta de nuevo.');
+                throw new Error(error.name === 'TimeoutError' ? 'La conexión tardó demasiado. Intente de nuevo; su borrador sigue aquí.' : 'No pudimos conectar. Revise su conexión e intente de nuevo.');
             });
             const data = await response.json().catch(() => ({}));
             if (!response.ok) {
@@ -55,8 +55,8 @@ export function initializeChatCommerce() {
                     stopped = true;
                     room.querySelector('[data-chat-reconnect]').hidden = false;
                     form.querySelector('button[type="submit"]').disabled = true;
-                    if ([401, 419].includes(response.status)) throw new Error('Tu sesión expiró. Recarga la página e inicia sesión para continuar. Tu borrador se conserva aquí.');
-                    throw new Error('Esta conversación ya no está disponible para tu cuenta. Vuelve a tus mensajes para continuar.');
+                    if ([401, 419].includes(response.status)) throw new Error('Su sesión expiró. Recargue la página e inicie sesión para continuar. Su borrador se conserva aquí.');
+                    throw new Error('Esta conversación ya no está disponible para su cuenta. Vuelva a sus mensajes para continuar.');
                 }
                 throw new Error(Object.values(data.errors ?? {}).flat()[0] ?? data.message ?? 'No pudimos conectar. Reintenta en unos segundos.');
             }
@@ -102,7 +102,7 @@ export function initializeChatCommerce() {
                 if (older && firstId) url.searchParams.set('before', firstId);
                 const data = await request(url);
                 render(data.messages, older);
-                status.textContent = entries.size ? 'Conversación privada · se actualiza automáticamente' : 'Envía el primer mensaje para iniciar la conversación.';
+                status.textContent = entries.size ? 'Conversación privada · se actualiza automáticamente' : 'Envíe el primer mensaje para iniciar la conversación.';
             } catch (error) { status.textContent = error.message; }
             finally { loading = false; }
         };

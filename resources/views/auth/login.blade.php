@@ -457,7 +457,7 @@
             <h2>Iniciar sesión</h2>
 
             <p class="subtitle">
-                Accede a tu cuenta para continuar en NexoEco.
+                Accede a su cuenta para continuar en NexoEco.
             </p>
 
             <x-auth-session-status class="mb-4" :status="session('status')" />
@@ -495,7 +495,7 @@
                         autocomplete="current-password"
                         @if($errors->has('password')) aria-invalid="true" aria-describedby="password-error" @endif
                         maxlength="255"
-                        placeholder="Tu contraseña"
+                        placeholder="Su contraseña"
                     >
 
                     <x-input-error id="password-error" :messages="$errors->get('password')" class="mt-2" />
@@ -514,7 +514,7 @@
 
                     @if (Route::has('password.request'))
                         <a class="forgot" href="{{ route('password.request') }}">
-                            ¿Olvidaste tu contraseña?
+                            ¿Olvidaste su contraseña?
                         </a>
                     @endif
 
@@ -525,9 +525,9 @@
                 </button>
 
                 <div class="register-text">
-                    ¿No tienes cuenta?
+                    ¿No tiene cuenta?
                     <a href="{{ route('register') }}">
-                        Regístrate aquí
+                        Regístrese aquí
                     </a>
                 </div>
 

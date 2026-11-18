@@ -31,15 +31,15 @@ class MercadoPagoConnectionController extends Controller
         abort_unless($attempt && is_string($request->query('state')) && hash_equals($attempt['state'], $request->query('state'))
             && $attempt['user_id'] === $request->user()->id && $attempt['expires_at'] >= now()->timestamp, 403);
         if ($request->query('error')) {
-            return redirect()->route('vendedor.apartados.index')->withErrors(['mercadopago' => 'La vinculación se canceló. Puedes intentarlo de nuevo cuando quieras.']);
+            return redirect()->route('vendedor.apartados.index')->withErrors(['mercadopago' => 'La vinculación se canceló. Puede intentarlo de nuevo cuando lo desee.']);
         }
         $request->validate(['code' => ['required', 'string', 'max:2048']]);
         try {
             $connection->exchange($request->user(), $request->query('code'), $attempt['verifier']);
         } catch (RequestException|ConnectionException $e) {
-            return redirect()->route('vendedor.apartados.index')->withErrors(['mercadopago' => 'No pudimos vincular tu cuenta. Intenta nuevamente desde aquí.']);
+            return redirect()->route('vendedor.apartados.index')->withErrors(['mercadopago' => 'No pudimos vincular su cuenta. Intente nuevamente desde aquí.']);
         }
 
-        return redirect()->route('vendedor.apartados.index')->with('success', 'Tu cuenta de Mercado Pago está conectada. Ya puedes activar apartados en tus productos.');
+        return redirect()->route('vendedor.apartados.index')->with('success', 'Su cuenta de Mercado Pago está conectada. Ya puede activar apartados en sus productos.');
     }
 }

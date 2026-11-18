@@ -113,7 +113,7 @@ test('admin support replies reach the buyer as a private conversation and notifi
     $notification = $this->buyer->notifications()->firstOrFail();
     expect($notification->data['url'])->toBe(route('comprador.soporte.show', $this->ticket));
     $this->actingAs($this->buyer)->get(route('comprador.soporte.show', $this->ticket))->assertOk()->assertSee('Respuesta real del equipo de soporte.')->assertSee('Resuelta');
-    $this->get(route('comprador.notificaciones'))->assertOk()->assertSee('Respuesta a tu consulta #'.$this->ticket->id);
+    $this->get(route('comprador.notificaciones'))->assertOk()->assertSee('Respuesta a su consulta #'.$this->ticket->id);
     $this->post(route('comprador.soporte.reply', $this->ticket), ['mensaje' => 'Necesito otra aclaración, por favor.', 'es_administrador' => true, 'id_usuario' => $this->admin->id])->assertRedirect();
     expect($this->ticket->fresh()->estado)->toBe('abierta')->and($this->ticket->respuestas()->reorder('id', 'desc')->first()->es_administrador)->toBeFalse();
     $this->actingAs($this->admin)->get(route('admin.consultas.show', $this->ticket))->assertOk()->assertSee('Necesito otra aclaración, por favor.');

@@ -86,7 +86,7 @@ test('nearby stores are ordered by real distance and exclude distant missing and
     $this->seller->tiendas()->create(['nombre_tienda' => 'Tienda lejana', 'latitud' => 19.243, 'longitud' => -103.724]);
     $this->seller->tiendas()->create(['nombre_tienda' => 'Sin punto guardado']);
     $this->other->tiendas()->create(['nombre_tienda' => 'Vendedor sin autorizar', 'latitud' => 19.0522, 'longitud' => -104.3158]);
-    $response = $this->actingAs($this->buyer)->get(route('comprador.dashboard'))->assertOk()->assertSee('Tiendas cerca de ti')->assertSee('Cómo llegar');
+    $response = $this->actingAs($this->buyer)->get(route('comprador.dashboard'))->assertOk()->assertSee('Tiendas cerca de usted')->assertSee('Cómo llegar');
     expect($response->viewData('tiendasCercanas')->modelKeys())->toBe([$this->store->getKey(), $medium->getKey()])
         ->and($response->viewData('tiendasCercanas')->last()->distance_km)->toBeGreaterThan(1.9)->toBeLessThan(2.1);
     $this->seller->update(['activo' => false]);
@@ -99,7 +99,7 @@ test('saved locations remain private and changing the point refreshes nearby rec
     $this->get(route('comprador.dashboard'))->assertViewHas('tiendasCercanas', fn ($stores) => $stores->isEmpty());
     $this->get(route('tiendas.show', $this->store))->assertSee('Esta tienda está lejos del punto guardado.')->assertSee('Cambiar ubicación guardada');
     $this->buyer->forceFill(['ubicacion_comprador' => ['ciudad' => 'Manzanillo', 'estado' => 'Colima']])->save();
-    $this->get(route('comprador.dashboard'))->assertSee('Añade el punto exacto en el mapa')->assertViewHas('ubicacionMapa', null);
+    $this->get(route('comprador.dashboard'))->assertSee('Añada el punto exacto en el mapa')->assertViewHas('ubicacionMapa', null);
 });
 
 test('Google Maps directions use the saved buyer point and the actual store point', function () {
@@ -124,8 +124,8 @@ test('route endpoint uses account coordinates instead of untrusted origins and r
     ])]);
     $this->actingAs($this->buyer)->getJson(route('tiendas.ruta', ['tienda' => $this->store, 'latitud' => 0, 'longitud' => 0, 'id_usuario' => $this->other->id]))
         ->assertOk()->assertJsonPath('origin', [19.0522, -104.3158])->assertJsonPath('distance', 340)
-        ->assertJsonPath('steps.1.instruction', 'Gira a la derecha por Calle del taller.')->assertJsonPath('geometry.type', 'LineString')
-        ->assertHeader('Cache-Control', 'no-store, private');
+        ->assertJsonPath('steps.1.instruction', 'Gire a la derecha por Calle del taller.')->assertJsonPath('geometry.type', 'LineString')
+        ->assertHeader('Cache-Control', 'max-age=0, must-revalidate, no-cache, no-store, private');
     Http::assertSent(fn ($request) => str_contains($request->url(), '/driving/-104.3158,19.0522;-104.316,19.053') && $request['steps'] === 'true');
     $this->actingAs($this->other)->getJson(route('tiendas.ruta', $this->store))->assertUnprocessable();
     Http::assertSentCount(1);
@@ -138,6 +138,6 @@ test('routing outages have a usable Google Maps fallback and route access requir
     Http::assertNothingSent();
     $this->buyer->forceFill(['email_verified_at' => now()])->save();
     Http::fake(['https://router.project-osrm.org/*' => Http::response(['code' => 'NoRoute'], 200)]);
-    $this->getJson(route('tiendas.ruta', $this->store))->assertStatus(503)->assertJsonPath('message', 'No pudimos calcular la ruta en este momento. Puedes consultar cómo llegar en Google Maps.');
+    $this->getJson(route('tiendas.ruta', $this->store))->assertStatus(503)->assertJsonPath('message', 'No pudimos calcular la ruta en este momento. Puede consultar cómo llegar en Google Maps.');
     $this->get(route('tiendas.show', $this->store))->assertOk()->assertSee('https://www.google.com/maps/dir/?api=1', false);
 });

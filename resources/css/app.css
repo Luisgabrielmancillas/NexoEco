@@ -11,6 +11,7 @@
 @import './favorites.css';
 @import './product-cards.css';
 @import './reviews.css';
+@import './usability.css';
 
 @tailwind base;
 @tailwind components;

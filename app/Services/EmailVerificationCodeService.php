@@ -23,7 +23,7 @@ class EmailVerificationCodeService
         $sendKey = 'email-verification-send:'.$user->id;
         if (RateLimiter::tooManyAttempts($sendKey, 5)) {
             throw ValidationException::withMessages([
-                'codigo' => 'Has solicitado varios códigos. Espera unos minutos antes de pedir otro.',
+                'codigo' => 'Has solicitado varios códigos. Espere unos minutos antes de pedir otro.',
             ]);
         }
 
@@ -46,7 +46,7 @@ class EmailVerificationCodeService
         $attemptKey = 'email-verification-attempts:'.$user->id;
         if (RateLimiter::tooManyAttempts($attemptKey, 5)) {
             throw ValidationException::withMessages([
-                'codigo' => 'Superaste el límite de intentos. Espera 10 minutos y solicita un nuevo código.',
+                'codigo' => 'Superaste el límite de intentos. Espere 10 minutos y solicita un nuevo código.',
             ]);
         }
 
@@ -63,7 +63,7 @@ class EmailVerificationCodeService
                 Cache::forget($this->key($user));
             }
             throw ValidationException::withMessages([
-                'codigo' => 'El código es incorrecto. Revisa los 4 dígitos del correo.',
+                'codigo' => 'El código es incorrecto. Revise los 4 dígitos del correo.',
             ]);
         }
 

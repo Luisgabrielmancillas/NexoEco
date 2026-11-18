@@ -1,7 +1,7 @@
 @extends('layouts.moderator-panel')
 @section('title', 'Opiniones y comentarios · Moderación NexoEco')
 @section('moderator-content')
-<div class="mod-section-heading"><div><h2>Opiniones y comentarios</h2><p>Consulta las reseñas y elimina los comentarios inapropiados.</p></div><span class="mod-count">{{ $counts['opiniones'] }} publicadas</span></div>
+<div class="mod-section-heading"><div><h2>Opiniones y comentarios</h2><p>Consulte las reseñas y elimina los comentarios inapropiados.</p></div><span class="mod-count">{{ $counts['opiniones'] }} publicadas</span></div>
 <form method="GET" class="mod-card mod-filters"><input type="search" name="q" value="{{ request('q') }}" placeholder="Buscar comentario" aria-label="Buscar comentario" maxlength="150"><select name="estado" aria-label="Estado de la opinión"><option value="">Todos los estados</option>@foreach(['publicada'=>'Publicadas','eliminada'=>'Eliminadas'] as $value=>$label)<option value="{{ $value }}" @selected(request('estado') === $value)>{{ $label }}</option>@endforeach</select><button class="mod-button secondary">Buscar</button></form>
 <div class="mod-opinion-grid">
     @forelse($opiniones as $opinion)

@@ -110,12 +110,12 @@ let validationSequence = 0;
 export function constraintMessage(field) {
     const validity = field.validity;
     if (validity.customError) return field.validationMessage;
-    if (validity.valueMissing) return field.type === 'checkbox' ? 'Marca esta casilla para continuar.' : 'Completa este campo para continuar.';
-    if (validity.typeMismatch) return field.type === 'email' ? 'Escribe un correo electrónico válido.' : 'Escribe una dirección válida.';
+    if (validity.valueMissing) return field.type === 'checkbox' ? 'Marque esta casilla para continuar.' : 'Complete este campo para continuar.';
+    if (validity.typeMismatch) return field.type === 'email' ? 'Escriba un correo electrónico válido.' : 'Escriba una dirección válida.';
     if (validity.tooShort) return `Escribe al menos ${field.minLength} caracteres.`;
     if (validity.tooLong) return `Escribe como máximo ${field.maxLength} caracteres.`;
     if (validity.rangeUnderflow) return `El valor mínimo es ${field.min}.`;
     if (validity.rangeOverflow) return `El valor máximo es ${field.max}.`;
-    if (validity.badInput || validity.stepMismatch) return 'Escribe un número válido con la precisión indicada.';
-    return 'Revisa el formato de este campo.';
+    if (validity.badInput || validity.stepMismatch) return 'Escriba un número válido con la precisión indicada.';
+    return 'Revise el formato de este campo.';
 }

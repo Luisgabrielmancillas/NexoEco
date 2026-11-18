@@ -74,7 +74,7 @@ class TipoUsuarioController extends Controller
 
             return redirect()
                 ->route('tipos-usuario.index')
-                ->with('error', 'No puedes eliminar este tipo porque tiene usuarios asignados.');
+                ->with('error', 'No puede eliminar este tipo porque tiene usuarios asignados.');
         }
 
         $tiposUsuario->delete();

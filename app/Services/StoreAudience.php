@@ -52,7 +52,7 @@ class StoreAudience
     {
         $store->followers()->where('activo', true)->where('users.id', '!=', $store->id_vendedor)->chunkById(100, function ($followers) use ($title, $body, $url, $context) {
             foreach ($followers as $follower) {
-                $follower->notify(new BuyerActivityNotification($title, mb_substr($body, 0, 240).' · Sigues esta tienda; puedes dejar de seguirla desde su perfil.', $url, $context));
+                $follower->notify(new BuyerActivityNotification($title, mb_substr($body, 0, 240).' · Sigues esta tienda; puede dejar de seguirla desde su perfil.', $url, $context));
             }
         }, 'users.id', 'id');
     }

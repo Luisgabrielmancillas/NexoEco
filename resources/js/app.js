@@ -23,6 +23,10 @@ import { initializeFormSubmission } from './form-submission';
 import { initializeStoreCarousels } from './store-carousel';
 import '../css/store-carousel.css';
 
+window.addEventListener('pageshow', event => {
+    if (event.persisted) window.location.reload();
+});
+
 window.Alpine = Alpine;
 
 initializeAppDialogs();
@@ -50,4 +54,29 @@ document.querySelectorAll('[data-document-preview]').forEach((documentPanel) => 
             if (!preview.hasAttribute('src')) preview.src = preview.dataset.previewSrc;
         });
     });
+});
+
+// Measure actual rendered lines, including responsive font and width changes.
+document.querySelectorAll('[data-story-text]').forEach(text => {
+    const toggle = text.parentElement.querySelector('[data-story-toggle]');
+    const measure = () => {
+        if (toggle.getAttribute('aria-expanded') === 'true') return;
+        toggle.hidden = text.scrollHeight <= text.clientHeight + 1;
+    };
+    toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(expanded));
+        text.classList.toggle('story-clamped', !expanded);
+        toggle.textContent = expanded ? 'Ver menos' : 'Ver más…';
+    });
+    new ResizeObserver(measure).observe(text);
+    document.fonts.ready.then(measure);
+});
+document.querySelectorAll('[data-word-limit]').forEach(field => {
+    const validate = () => {
+        const count = field.value.trim().split(/\s+/u).filter(Boolean).length;
+        field.setCustomValidity(count > Number(field.dataset.wordLimit) ? `El texto no debe superar las ${field.dataset.wordLimit} palabras.` : '');
+    };
+    field.addEventListener('input', validate);
+    validate();
 });

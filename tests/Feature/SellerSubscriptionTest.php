@@ -53,17 +53,17 @@ function fakeSubscriptionApi(SellerSubscription $subscription, string $status = 
 test('verified Pro payment unlocks navigation and paid tools immediately and expiry locks them again', function () {
     $subscription = paidSellerPlan($this, 'pro');
     $subscription->update(['status' => 'pending', 'paid_until' => null]);
-    $this->actingAs($this->seller)->get(route('vendedor.dashboard'))->assertOk()->assertSee('data-plan-locked', false)->assertDontSee('alert(', false)->assertSee('Dale más visibilidad a tu tienda');
+    $this->actingAs($this->seller)->get(route('vendedor.dashboard'))->assertOk()->assertSee('data-plan-locked', false)->assertDontSee('alert(', false)->assertSee('Otorgue más visibilidad a su tienda');
 
     fakeSubscriptionApi($subscription);
     $this->post(route('vendedor.suscripcion.sync', $subscription))->assertRedirect(route('vendedor.suscripcion.index'))->assertSessionHasNoErrors();
-    $this->get(route('vendedor.dashboard'))->assertOk()->assertDontSee('data-plan-locked', false)->assertDontSee('Dale más visibilidad a tu tienda');
+    $this->get(route('vendedor.dashboard'))->assertOk()->assertDontSee('data-plan-locked', false)->assertDontSee('Otorgue más visibilidad a su tienda');
     $this->get(route('vendedor.herramientas.index'))->assertOk()->assertViewHas('subscription', fn ($plan) => $plan->id === $subscription->id && $plan->plan === 'pro');
     $this->post(route('vendedor.herramientas.respuestas.store'), ['title' => 'Entrega', 'body' => 'Puedes recoger en tienda.'])->assertSessionHasNoErrors();
     $this->get(route('vendedor.estadisticas.export'))->assertOk();
 
     $subscription->refresh()->update(['paid_until' => now()->subSecond()]);
-    $this->get(route('vendedor.dashboard'))->assertOk()->assertSee('data-plan-locked', false)->assertSee('Dale más visibilidad a tu tienda');
+    $this->get(route('vendedor.dashboard'))->assertOk()->assertSee('data-plan-locked', false)->assertSee('Otorgue más visibilidad a su tienda');
     $this->post(route('vendedor.herramientas.respuestas.store'), ['title' => 'Nueva', 'body' => 'Prueba'])->assertSessionHasErrors('plan');
     Http::assertSentCount(3);
 });
@@ -108,9 +108,9 @@ test('payment and unsupported legacy states do not count as an active subscripti
 test('seller plan comparison is protected and displays two approved prices without requiring a store', function () {
     $this->get(route('vendedor.suscripcion.index'))->assertRedirect(route('login'));
     $this->actingAs($this->buyer)->get(route('vendedor.suscripcion.index'))->assertForbidden();
-    $this->actingAs($this->seller)->get(route('vendedor.suscripcion.index'))->assertOk()->assertSee('Impulso')->assertSee('Pro')->assertSee('$149')->assertSee('$299')->assertSee('Vendes sin suscripción')->assertSee('acepto_renovacion', false);
+    $this->actingAs($this->seller)->get(route('vendedor.suscripcion.index'))->assertOk()->assertSee('Impulso')->assertSee('Pro')->assertSee('$149')->assertSee('$299')->assertSee('Vende sin suscripción')->assertSee('acepto_renovacion', false);
     $this->shop->delete();
-    $this->get(route('vendedor.suscripcion.index'))->assertOk()->assertSee('Crea tu tienda para comenzar');
+    $this->get(route('vendedor.suscripcion.index'))->assertOk()->assertSee('Crea su tienda para comenzar');
     $this->post(route('vendedor.suscripcion.checkout'), ['plan' => 'pro', 'acepto_renovacion' => 1])->assertRedirect(route('vendedor.tienda.create'));
     Http::assertNothingSent();
 });
@@ -157,7 +157,7 @@ test('approved invoices activate exactly one month and duplicate notifications d
     $until = $subscription->fresh()->paid_until->toDateTimeString();
     $this->post(route('vendedor.suscripcion.sync', $subscription))->assertSessionHasNoErrors();
     expect($subscription->fresh()->entitled())->toBeTrue()->and($subscription->fresh()->paid_until->toDateTimeString())->toBe($until)->and($until)->toBe(now()->addMonthNoOverflow()->toDateTimeString());
-    $this->get(route('vendedor.suscripcion.index'))->assertOk()->assertSee('Pro activo')->assertSee('Resultados de tus promociones');
+    $this->get(route('vendedor.suscripcion.index'))->assertOk()->assertSee('Pro activo')->assertSee('Resultados de sus promociones');
 });
 
 test('authorization alone declined payments refunds and collector mismatch never grant benefits', function () {
@@ -192,7 +192,7 @@ test('seller product promotion enforces ownership the plan limit and idempotent 
     $this->post(route('vendedor.suscripcion.promote', $foreign), ['promoted' => 1])->assertNotFound();
     $this->post(route('vendedor.suscripcion.promote', $products->first()), ['promoted' => 0])->assertSessionHasNoErrors();
     $this->post(route('vendedor.suscripcion.promote', $products->last()), ['promoted' => 1])->assertSessionHasNoErrors();
-    $this->get(route('vendedor.suscripcion.index'))->assertOk()->assertSee('5 / 5 en promoción')->assertDontSee('Resultados de tus promociones');
+    $this->get(route('vendedor.suscripcion.index'))->assertOk()->assertSee('5 / 5 en promoción')->assertDontSee('Resultados de sus promociones');
     $subscription->update(['paid_until' => now()->subSecond()]);
     $this->post(route('vendedor.suscripcion.promote', $products->first()), ['promoted' => 1])->assertSessionHasErrors('promocion');
 });

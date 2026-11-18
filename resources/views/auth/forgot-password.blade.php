@@ -2,7 +2,7 @@
     <x-slot name="title">Recuperar contraseña | NexoEco</x-slot>
     <h1 class="text-xl font-bold mb-4">Recuperar contraseña</h1>
     <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
-        Escribe el correo de tu cuenta para recibir un enlace y elegir una nueva contraseña.
+        Escriba el correo de su cuenta para recibir un enlace y elegir una nueva contraseña.
     </div>
 
     <!-- Session Status -->

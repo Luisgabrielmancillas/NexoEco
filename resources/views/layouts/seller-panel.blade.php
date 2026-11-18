@@ -6,7 +6,7 @@
         <a class="market-brand" href="{{ route('vendedor.dashboard') }}" aria-label="Resumen de mi tienda"><span class="market-brand-dot"></span>NexoEco <span class="seller-header-label">Mi tienda</span></a><a class="skip-link" href="#main-content">Saltar al contenido</a>
         <div class="seller-header-actions">
             <x-notification-bell :seller="true" :notificaciones-sin-leer="$notificacionesSinLeer" :notificacion-reciente="$notificacionReciente" />
-            <a href="{{ route('comprador.dashboard') }}" class="seller-back-market">Volver al marketplace</a>
+            <a href="{{ route('comprador.dashboard') }}" class="seller-back-market">Volver al mercado local</a>
             <form action="{{ route('logout') }}" method="POST">@csrf<button class="market-header-button" type="submit">Cerrar sesión</button></form>
         </div>
     </div>
@@ -22,9 +22,9 @@
             $tieneSuscripcion = app(\App\Services\SellerBenefits::class)->subscription(auth()->user()) !== null;
         @endphp
         
-        <a href="{{ route('vendedor.herramientas.index') }}" class="{{ request()->routeIs('vendedor.herramientas.*', 'vendedor.novedades.*', 'vendedor.calendario') ? 'active' : '' }} {{ !$tieneSuscripcion ? 'nav-link-bloqueado' : '' }}" @if(!$tieneSuscripcion) data-plan-locked data-dialog-title="Amplía las posibilidades de tu tienda" data-dialog-message="Esta herramienta requiere un plan Impulso o Pro con un periodo pagado vigente. Si ya pagaste, revisa el estado de tu plan." data-dialog-action="{{ route('vendedor.suscripcion.index') }}" data-dialog-action-label="Ver mi plan" @endif @if(request()->routeIs('vendedor.herramientas.*', 'vendedor.novedades.*', 'vendedor.calendario')) aria-current="page" @endif>Herramientas @if(!$tieneSuscripcion)<span class="seller-nav-lock" aria-label="Requiere plan de pago">&#128274;</span>@endif</a>
+        <a href="{{ route('vendedor.herramientas.index') }}" class="{{ request()->routeIs('vendedor.herramientas.*', 'vendedor.novedades.*', 'vendedor.calendario') ? 'active' : '' }} {{ !$tieneSuscripcion ? 'nav-link-bloqueado' : '' }}" @if(!$tieneSuscripcion) data-plan-locked data-dialog-title="Amplía las posibilidades de su tienda" data-dialog-message="Esta herramienta requiere un plan Impulso o Pro con un periodo pagado vigente. Si ya pagó, revisa el estado de su plan." data-dialog-action="{{ route('vendedor.suscripcion.index') }}" data-dialog-action-label="Ver mi plan" @endif @if(request()->routeIs('vendedor.herramientas.*', 'vendedor.novedades.*', 'vendedor.calendario')) aria-current="page" @endif>Herramientas @if(!$tieneSuscripcion)<span class="seller-nav-lock" aria-label="Requiere plan de pago">&#128274;</span>@endif</a>
         <a href="{{ route('vendedor.promociones.index') }}" class="{{ request()->routeIs('vendedor.promociones.*') ? 'active' : '' }}">Ofertas</a>
-        <a href="{{ route('vendedor.estadisticas.index') }}" class="{{ request()->routeIs('vendedor.estadisticas.*') ? 'active' : '' }} {{ !$tieneSuscripcion ? 'nav-link-bloqueado' : '' }}" @if(!$tieneSuscripcion) data-plan-locked data-dialog-title="Amplía las posibilidades de tu tienda" data-dialog-message="Esta herramienta requiere un plan Impulso o Pro con un periodo pagado vigente. Si ya pagaste, revisa el estado de tu plan." data-dialog-action="{{ route('vendedor.suscripcion.index') }}" data-dialog-action-label="Ver mi plan" @endif @if(request()->routeIs('vendedor.estadisticas.*')) aria-current="page" @endif>Estadísticas @if(!$tieneSuscripcion)<span class="seller-nav-lock" aria-label="Requiere plan de pago">&#128274;</span>@endif</a>
+        <a href="{{ route('vendedor.estadisticas.index') }}" class="{{ request()->routeIs('vendedor.estadisticas.*') ? 'active' : '' }} {{ !$tieneSuscripcion ? 'nav-link-bloqueado' : '' }}" @if(!$tieneSuscripcion) data-plan-locked data-dialog-title="Amplía las posibilidades de su tienda" data-dialog-message="Esta herramienta requiere un plan Impulso o Pro con un periodo pagado vigente. Si ya pagó, revisa el estado de su plan." data-dialog-action="{{ route('vendedor.suscripcion.index') }}" data-dialog-action-label="Ver mi plan" @endif @if(request()->routeIs('vendedor.estadisticas.*')) aria-current="page" @endif>Estadísticas @if(!$tieneSuscripcion)<span class="seller-nav-lock" aria-label="Requiere plan de pago">&#128274;</span>@endif</a>
     </nav>
 </header>
 @endsection
@@ -32,7 +32,7 @@
 <main class="nexo-container seller-page @yield('seller-class')">
     @if(session('success'))<div class="seller-alert" role="status">{{ session('success') }}</div>@endif
     @if(session('error'))<div class="seller-alert error" role="alert">{{ session('error') }}</div>@endif
-    @if($errors->any())<div class="seller-alert error" role="alert"><strong>Revisa los datos del formulario</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>@if($errors->has('logo') || $errors->has('portada') || $errors->has('imagen'))<p>Vuelve a seleccionar las imágenes antes de guardar.</p>@endif</div>@endif
+    @if($errors->any())<div class="seller-alert error" role="alert"><strong>Revise los datos del formulario</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>@if($errors->has('logo') || $errors->has('portada') || $errors->has('imagen'))<p>Vuelva a seleccionar las imágenes antes de guardar.</p>@endif</div>@endif
     @yield('seller-content')
 </main>
 @endsection

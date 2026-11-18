@@ -11,7 +11,7 @@ class Apartado extends Model
 
     protected $guarded = [];
 
-    protected $attributes = ['estado' => 'pendiente', 'provider' => 'mercadopago'];
+    protected $attributes = ['estado' => 'pendiente', 'provider' => 'directo'];
 
     protected $casts = ['monto' => 'decimal:2', 'pagado_at' => 'datetime', 'live_mode' => 'boolean', 'delivery_at' => 'datetime', 'follow_up_at' => 'datetime', 'reminded_at' => 'datetime'];
 

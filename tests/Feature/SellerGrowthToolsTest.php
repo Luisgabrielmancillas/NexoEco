@@ -60,7 +60,7 @@ function growthChat($test): ProductChat
 
 function growthReservation($test): Apartado
 {
-    return Apartado::create(['id_producto' => $test->product->getKey(), 'buyer_id' => $test->buyer->id, 'seller_id' => $test->seller->id, 'producto_nombre' => $test->product->nombre_producto, 'monto' => 50, 'moneda' => 'MXN', 'merchant_id' => '123', 'condiciones' => 'Recoger en tienda.', 'estado' => 'pagado']);
+    return Apartado::create(['provider' => 'mercadopago', 'id_producto' => $test->product->getKey(), 'buyer_id' => $test->buyer->id, 'seller_id' => $test->seller->id, 'producto_nombre' => $test->product->nombre_producto, 'monto' => 50, 'moneda' => 'MXN', 'merchant_id' => '123', 'condiciones' => 'Recoger en tienda.', 'estado' => 'pagado']);
 }
 
 function growthOffer($test, array $overrides = []): array

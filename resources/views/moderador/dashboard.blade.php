@@ -2,7 +2,7 @@
 @section('title', 'Resumen · Moderación NexoEco')
 @section('moderator-content')
 <div class="mod-section-heading">
-    <div><h2>Tu jornada de moderación</h2><p>Un vistazo a los casos abiertos y a la actividad del equipo.</p></div>
+    <div><h2>Su jornada de moderación</h2><p>Un vistazo a los casos abiertos y a la actividad del equipo.</p></div>
     <span class="mod-today">{{ now()->locale('es')->translatedFormat('d \d\e F, Y') }}</span>
 </div>
 <section class="mod-stats" aria-label="Resumen de moderación">
@@ -19,7 +19,7 @@
     @endforeach
 </section>
 
-<div class="mod-section-heading"><div><h2>Casos por atender</h2><p>Abre un caso para revisar su información y darle seguimiento.</p></div></div>
+<div class="mod-section-heading"><div><h2>Casos por atender</h2><p>Abra un caso para revisar su información y darle seguimiento.</p></div></div>
 <div class="mod-summary-grid">
     <section class="mod-card mod-queue" aria-labelledby="recent-reports-title">
         <div class="mod-queue-heading"><h3 id="recent-reports-title"><x-mod-icon name="flag"/>Reportes recientes</h3><a href="{{ route('moderador.reportes') }}">Ver reportes<x-mod-icon name="arrow"/></a></div>

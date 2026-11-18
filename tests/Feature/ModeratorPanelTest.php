@@ -119,7 +119,7 @@ test('moderator deletion requires a reason and removes a product from all buyer 
     $this->get(route('tiendas.show', $this->shop))->assertDontSee('Publicación para revisar');
     $this->get(route('comprador.favoritos', 'productos'))->assertDontSee('Publicación para revisar');
     $this->post(route('comprador.favoritos.store', ['productos', $this->product->getKey()]))->assertNotFound();
-    $this->get(route('comprador.opiniones'))->assertOk()->assertSee('Este producto fue eliminado del marketplace.');
+    $this->get(route('comprador.opiniones'))->assertOk()->assertSee('Este producto fue eliminado del mercado local.');
     $this->actingAs($this->seller)->put(route('vendedor.productos.update', $this->product), [])->assertNotFound();
 });
 
@@ -144,7 +144,7 @@ test('private seller documents can be previewed and approved without granting ad
     $preview = route('moderador.solicitudes.preview', [$this->application, $document]);
     $this->actingAs($this->buyer)->get($preview)->assertForbidden();
     $this->actingAs($this->moderator)->get(route('moderador.solicitudes.show', $this->application))->assertOk()->assertSee($preview, false)->assertDontSee('/admin/solicitudes-vendedor', false);
-    $this->get($preview)->assertOk()->assertHeader('Content-Type', 'image/png')->assertHeader('Cache-Control', 'no-store, private');
+    $this->get($preview)->assertOk()->assertHeader('Content-Type', 'image/png')->assertHeader('Cache-Control', 'max-age=0, must-revalidate, no-cache, no-store, private');
     $other = $this->seller->solicitudVendedor()->create(['estado' => 'en_revision']);
     $this->get(route('moderador.solicitudes.preview', [$other, $document]))->assertNotFound();
     $this->post(route('moderador.solicitudes.review', $this->application), ['estado' => 'aprobada'])->assertSessionHasNoErrors();
@@ -185,7 +185,7 @@ test('deleted product images are visible only to their owner and verified staff'
     $this->get($url)->assertOk();
     $this->actingAs($this->moderator)->delete(route('moderador.contenido.destroy', ['productos', $this->product->getKey()]), ['version' => 1, 'motivo' => 'Imagen inapropiada para el marketplace.'])->assertSessionHasNoErrors();
     $this->actingAs($this->buyer)->get($url)->assertNotFound();
-    $this->actingAs($this->seller)->get($url)->assertOk()->assertHeader('Cache-Control', 'no-store, private');
+    $this->actingAs($this->seller)->get($url)->assertOk()->assertHeader('Cache-Control', 'max-age=0, must-revalidate, no-cache, no-store, private');
     $this->actingAs($this->moderator)->get($url)->assertOk();
 });
 

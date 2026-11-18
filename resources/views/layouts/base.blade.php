@@ -15,7 +15,7 @@
     >
 
     <title>
-        @yield('title', 'NexoEco - Marketplace local')
+        @yield('title', 'NexoEco - Mercado local')
     </title>
 
     @vite([

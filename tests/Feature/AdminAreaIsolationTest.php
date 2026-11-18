@@ -76,7 +76,7 @@ test('administrator verification destinations stay in administration', function 
     $this->get(route('comprador.dashboard'))->assertRedirect(route('verification.notice'));
     $this->get(route('administrador.dashboard'))->assertRedirect(route('verification.notice'));
     $this->admin->tipos_usuario()->attach(TiposUsuario::where('nombre_tipo', 'vendedor')->value('id_tipo_usuario'));
-    $this->get(route('verification.notice'))->assertOk()->assertSee('Navegación administrativa')->assertDontSee('data-notification-bell', false)->assertDontSee('class="market-search"', false);
+    $this->get(route('verification.notice'))->assertOk()->assertDontSee('Navegación administrativa')->assertDontSee('data-notification-bell', false)->assertDontSee('class="market-search"', false);
 });
 
 test('administrative catalog details reject buyer seller moderator and anonymous sessions', function () {

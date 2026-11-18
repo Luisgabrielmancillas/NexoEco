@@ -45,7 +45,7 @@ class LoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'email' => 'El correo o la contraseña no son correctos. Revisa tus datos e intenta de nuevo.',
+                'email' => 'El correo o la contraseña no son correctos. Revise sus datos e intente de nuevo.',
             ]);
         }
 

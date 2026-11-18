@@ -32,7 +32,7 @@ class NexoEmailVerificationController extends Controller
             $data = $request->validate([
                 'codigo' => ['required', 'string', 'regex:/\A[0-9]{4}\z/'],
             ], [
-                'codigo.required' => 'Ingresa el código que recibiste por correo.',
+                'codigo.required' => 'Ingrese el código que recibiste por correo.',
                 'codigo.string' => 'Ingresa un código de 4 dígitos.',
                 'codigo.regex' => 'El código debe contener exactamente 4 dígitos.',
             ]);
@@ -43,7 +43,7 @@ class NexoEmailVerificationController extends Controller
             return redirect()->route('administrador.dashboard');
         }
         if ($user->solicitudVendedor()->where('estado', SolicitudVendedor::ESTADO_EN_REVISION)->exists()) {
-            return redirect()->route('comprador.dashboard')->with('status', 'Tu cuenta de vendedor está en revisión. Mientras tanto, puedes usar tu cuenta como comprador.');
+            return redirect()->route('comprador.dashboard')->with('status', 'Su cuenta de vendedor está en revisión. Mientras tanto, puede usar su cuenta como comprador.');
         }
 
         return redirect()->route('comprador.dashboard');

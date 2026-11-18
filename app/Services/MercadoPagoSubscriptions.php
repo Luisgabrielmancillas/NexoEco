@@ -46,7 +46,7 @@ class MercadoPagoSubscriptions
         }
         $this->sync($subscription);
         if ($subscription->status !== 'pending' || ! $this->safeUrl($subscription->checkout_url)) {
-            throw ValidationException::withMessages(['suscripcion' => 'Esta suscripción ya fue procesada. Actualiza su estado antes de continuar.']);
+            throw ValidationException::withMessages(['suscripcion' => 'Esta suscripción ya fue procesada. Actualice su estado antes de continuar.']);
         }
 
         return $subscription->checkout_url;
@@ -124,7 +124,7 @@ class MercadoPagoSubscriptions
             $remote = $this->api()->put('/preapproval/'.$subscription->provider_id, ['status' => 'cancelled'])->throw()->json();
             $this->validateMandate($subscription, $remote);
             if (($remote['status'] ?? '') !== 'cancelled') {
-                throw ValidationException::withMessages(['suscripcion' => 'Mercado Pago todavía no confirmó la cancelación. Intenta nuevamente.']);
+                throw ValidationException::withMessages(['suscripcion' => 'Mercado Pago todavía no confirmó la cancelación. Intente nuevamente.']);
             }
         }
         $subscription->update(['status' => 'cancelled', 'cancelled_at' => now()]);

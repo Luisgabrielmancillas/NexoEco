@@ -35,7 +35,7 @@ test('home uses one row store carousels and real view all links instead of store
 });
 
 test('view all nearby stores preserves distance order filters and pagination without the preview limit', function () {
-    $response = $this->actingAs($this->buyer)->get(route('comprador.tiendas', ['cercanas' => 1]))->assertOk()->assertSee('Todas las tiendas cerca de ti')->assertSee('Siguiente');
+    $response = $this->actingAs($this->buyer)->get(route('comprador.tiendas', ['cercanas' => 1]))->assertOk()->assertSee('Todas las tiendas cerca de usted')->assertSee('Siguiente');
     $shops = $response->viewData('tiendas');
     expect($shops->total())->toBe(31)->and($shops->count())->toBe(24)
         ->and($shops->first()->nombre_tienda)->toBe('Tienda 01 de nuestra comunidad');
@@ -47,7 +47,7 @@ test('view all nearby stores preserves distance order filters and pagination wit
 test('store directory has useful empty states and requires a verified session', function () {
     $this->get(route('comprador.tiendas'))->assertRedirect(route('login'));
     $this->buyer->forceFill(['ubicacion_comprador' => null])->save();
-    $this->actingAs($this->buyer)->get(route('comprador.tiendas', ['cercanas' => 1]))->assertOk()->assertSee('Elige tu ubicación para ver las tiendas cercanas');
+    $this->actingAs($this->buyer)->get(route('comprador.tiendas', ['cercanas' => 1]))->assertOk()->assertSee('Elija su ubicación para ver las tiendas cercanas');
     $this->get(route('comprador.tiendas', ['q' => 'No existe esta tienda']))->assertOk()->assertSee('No encontramos tiendas');
     $this->buyer->update(['email_verified_at' => null]);
     $this->get(route('comprador.tiendas'))->assertRedirect(route('verification.notice'));

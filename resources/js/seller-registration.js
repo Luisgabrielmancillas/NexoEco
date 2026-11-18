@@ -95,7 +95,7 @@ export function initializeSellerRegistration(root) {
             }
         }
         submit.disabled = true;
-        submit.textContent = 'Enviando tu solicitud…';
+        submit.textContent = 'Enviando su solicitud…';
     });
     window.addEventListener('pageshow', () => {
         submit.disabled = false;

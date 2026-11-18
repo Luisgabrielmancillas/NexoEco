@@ -8,5 +8,7 @@ class SellerAutomation extends Model
 {
     protected $guarded = ['id'];
 
-    protected $casts = ['enabled' => 'boolean', 'hours' => 'array'];
+    public function user() { return $this->belongsTo(User::class); }
+
+    protected $casts = ['moderation_blocked' => 'boolean', 'enabled' => 'boolean', 'hours' => 'array'];
 }

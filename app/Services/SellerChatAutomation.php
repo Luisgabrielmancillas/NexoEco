@@ -15,7 +15,7 @@ class SellerChatAutomation
         if (! $subscription || ($kind === 'away' && $subscription->plan !== 'pro') || ! $chat->buyer->activo) {
             return;
         }
-        $automation = SellerAutomation::where('user_id', $chat->seller_id)->where('kind', $kind)->where('enabled', true)->first();
+        $automation = SellerAutomation::where('user_id', $chat->seller_id)->where('kind', $kind)->where('enabled', true)->where('moderation_blocked', false)->first();
         if (! $automation || ($kind === 'away' && $this->isOpen($automation->hours ?? []))) {
             return;
         }
@@ -23,6 +23,10 @@ class SellerChatAutomation
         DB::transaction(function () use ($chat, $automation, $kind, $period) {
             // Locking the chat serializes welcome and out-of-hours replies with incoming messages.
             ProductChat::whereKey($chat->id)->lockForUpdate()->firstOrFail();
+            $automation = SellerAutomation::whereKey($automation->id)->lockForUpdate()->first();
+            if (! $automation || ! $automation->enabled || $automation->moderation_blocked) {
+                return;
+            }
             $sent = DB::table('chat_automation_deliveries')->insertOrIgnore(['chat_id' => $chat->id, 'kind' => $kind, 'period' => $period, 'created_at' => now(), 'updated_at' => now()]);
             if (! $sent) {
                 return;
@@ -38,15 +42,14 @@ class SellerChatAutomation
         $now = now('America/Mexico_City');
         $day = (string) $now->isoWeekday();
         $days = array_map('strval', $hours['days'] ?? []);
-        $start = $hours['start'] ?? '09:00';
-        $end = $hours['end'] ?? '18:00';
         $time = $now->format('H:i');
-        if ($start < $end) {
-            return in_array($day, $days, true) && $time >= $start && $time < $end;
-        }
-
-        // An overnight shift belongs to the day on which it started.
-        return (in_array($day, $days, true) && $time >= $start)
-            || (in_array((string) $now->copy()->subDay()->isoWeekday(), $days, true) && $time < $end);
+        $schedule = $hours['schedule'] ?? [];
+        $previousDay = (string) $now->copy()->subDay()->isoWeekday();
+        $today = $schedule[$day] ?? ['start' => $hours['start'] ?? '09:00', 'end' => $hours['end'] ?? '18:00'];
+        $previous = $schedule[$previousDay] ?? ['start' => $hours['start'] ?? '09:00', 'end' => $hours['end'] ?? '18:00'];
+        return (in_array($day, $days, true) && ($today['start'] < $today['end']
+            ? $time >= $today['start'] && $time < $today['end']
+            : $time >= $today['start']))
+            || (in_array($previousDay, $days, true) && $previous['start'] > $previous['end'] && $time < $previous['end']);
     }
 }

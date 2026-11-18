@@ -148,6 +148,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/publicaciones', [\App\Http\Controllers\ModeratorController::class, 'publications'])->name('publicaciones');
         Route::get('/opiniones', [\App\Http\Controllers\ModeratorController::class, 'opinions'])->name('opiniones');
         Route::delete('/contenido/{tipo}/{id}', [\App\Http\Controllers\ModeratorController::class, 'destroy'])->whereIn('tipo', ['productos', 'opiniones'])->whereNumber('id')->middleware('throttle:30,1')->name('contenido.destroy');
+        Route::get('/contadores', [\App\Http\Controllers\ModeratorController::class, 'counters'])->name('contadores');
+        Route::get('/automatizaciones', [\App\Http\Controllers\ModeratorController::class, 'automations'])->name('automatizaciones');
+        Route::post('/automatizaciones/{automation}/moderar', [\App\Http\Controllers\ModeratorController::class, 'moderateAutomation'])->whereNumber('automation')->middleware('throttle:30,1')->name('automatizaciones.moderar');
         Route::get('/reportes', [\App\Http\Controllers\ModeratorController::class, 'reports'])->name('reportes');
         Route::post('/reportes/{reporte}/resolver', [\App\Http\Controllers\ModeratorController::class, 'resolve'])->whereNumber('reporte')->middleware('throttle:30,1')->name('reportes.resolve');
         Route::get('/vendedores', [\App\Http\Controllers\ModeratorController::class, 'sellers'])->name('vendedores');
@@ -500,6 +503,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/publicaciones', [\App\Http\Controllers\ModeratorController::class, 'publications'])->name('publicaciones');
         Route::get('/opiniones', [\App\Http\Controllers\ModeratorController::class, 'opinions'])->name('opiniones');
         Route::delete('/contenido/{tipo}/{id}', [\App\Http\Controllers\ModeratorController::class, 'destroy'])->whereIn('tipo', ['productos', 'opiniones'])->whereNumber('id')->middleware('throttle:30,1')->name('contenido.destroy');
+        Route::get('/contadores', [\App\Http\Controllers\ModeratorController::class, 'counters'])->name('contadores');
+        Route::get('/automatizaciones', [\App\Http\Controllers\ModeratorController::class, 'automations'])->name('automatizaciones');
+        Route::post('/automatizaciones/{automation}/moderar', [\App\Http\Controllers\ModeratorController::class, 'moderateAutomation'])->whereNumber('automation')->middleware('throttle:30,1')->name('automatizaciones.moderar');
         Route::get('/reportes', [\App\Http\Controllers\ModeratorController::class, 'reports'])->name('reportes');
         Route::post('/reportes/{reporte}/resolver', [\App\Http\Controllers\ModeratorController::class, 'resolve'])->whereNumber('reporte')->middleware('throttle:30,1')->name('reportes.resolve');
         Route::get('/vendedores', [\App\Http\Controllers\ModeratorController::class, 'sellers'])->name('vendedores');

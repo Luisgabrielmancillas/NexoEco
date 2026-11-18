@@ -109,6 +109,6 @@ class SellerStoreController extends Controller
             $media->remove($tienda, $url);
         }
 
-        return redirect()->route('vendedor.dashboard')->with('success', $saved ? ($creating ? 'Tu tienda está lista. ¡Publica tu primer producto!' : 'Los datos de tu tienda se actualizaron.') : 'Ya tienes una tienda creada.');
+        return redirect()->route('vendedor.dashboard')->with('success', $saved ? ($creating ? 'Su tienda está lista. ¡Publica su primer producto!' : 'Los datos de su tienda se actualizaron.') : 'Ya tiene una tienda creada.');
     }
 }

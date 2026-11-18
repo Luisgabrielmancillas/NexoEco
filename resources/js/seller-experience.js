@@ -60,7 +60,7 @@ export function initializeSellerExperience() {
             }
             const product = form.querySelector('[name="id_producto"]');
             const productPreview = form.querySelector('[data-preview-product]');
-            if (productPreview) productPreview.textContent = product.value ? product.selectedOptions[0].textContent : 'Tu producto seleccionado';
+            if (productPreview) productPreview.textContent = product.value ? product.selectedOptions[0].textContent : 'Su producto seleccionado';
             const timingPreview = form.querySelector('[data-preview-timing]');
             const date = form.querySelector('[name="publish_at"]');
             if (timingPreview) {

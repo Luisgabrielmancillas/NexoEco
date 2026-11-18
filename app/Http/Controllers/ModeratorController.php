@@ -35,6 +35,30 @@ class ModeratorController extends Controller
         return RegistroActividad::important()->whereIn('ruta', ['moderador.contenido.destroy', 'moderador.contenido.review', 'moderador.solicitudes.review', 'moderador.reportes.resolve', 'admin.solicitudes.review'])->orderByDesc('registrada_en')->orderByDesc('id');
     }
 
+    public function counters()
+    {
+        return response()->json($this->counts());
+    }
+
+    public function automations()
+    {
+        $automations = \App\Models\SellerAutomation::with('user')->latest()->paginate(20);
+        return view('moderador.automatizaciones', ['automations' => $automations, 'counts' => $this->counts(), 'pageTitle' => 'Mensajes automáticos']);
+    }
+
+    public function moderateAutomation(Request $request, \App\Models\SellerAutomation $automation)
+    {
+        $data = $request->validate(['accion' => ['required', 'in:desactivar,eliminar'], 'motivo' => ['required', 'string', 'min:10', 'max:2000']]);
+        DB::transaction(function () use ($request, $automation, $data) {
+            $item = \App\Models\SellerAutomation::whereKey($automation->id)->lockForUpdate()->firstOrFail();
+            $item->user?->notify(new BuyerActivityNotification('Mensaje automático revisado por moderación', $data['motivo'], route('vendedor.herramientas.index')));
+            if ($data['accion'] === 'eliminar') { $item->delete(); }
+            else { $item->update(['enabled' => false, 'moderation_blocked' => true]); }
+            $request->attributes->set('staff_activity', ['accion' => 'Moderó un mensaje automático', 'descripcion' => $data['motivo'], 'tipo_objeto' => 'automatizacion', 'id_objeto' => $automation->id]);
+        });
+        return back()->with('success', 'Mensaje automático moderado. Se notificó al vendedor.');
+    }
+
     public function dashboard()
     {
         $counts = $this->counts();
@@ -107,11 +131,11 @@ class ModeratorController extends Controller
         DB::transaction(function () use ($request, $tipo, $id, $data) {
             $model = ($tipo === 'productos' ? Producto::query() : Opinion::query())->lockForUpdate()->findOrFail($id);
             if ((int) $model->revision_contenido !== (int) $data['version']) {
-                throw ValidationException::withMessages(['version' => 'Este contenido cambió desde que lo abriste. Recarga y consulta la versión actual antes de eliminarlo.']);
+                throw ValidationException::withMessages(['version' => 'Este contenido cambió desde que lo abriste. Recargue y consulta la versión actual antes de eliminarlo.']);
             }
             $model->forceFill(['motivo_moderacion' => $data['motivo'], 'id_moderador' => $request->user()->id, 'fecha_moderacion' => now(), 'revision_contenido' => $model->revision_contenido + 1])->save();
             $owner = $tipo === 'productos' ? $model->tienda?->user : $model->usuario;
-            $title = $tipo === 'productos' ? 'Tu producto fue eliminado por moderación' : 'Tu opinión fue eliminada por moderación';
+            $title = $tipo === 'productos' ? 'Su producto fue eliminado por moderación' : 'Su opinión fue eliminada por moderación';
             $model->delete();
             $owner?->notify(new BuyerActivityNotification($title, $data['motivo'], route($tipo === 'productos' ? 'vendedor.productos.index' : 'comprador.opiniones')));
             $action = 'Eliminó '.($tipo === 'productos' ? 'una publicación' : 'una opinión');
@@ -130,7 +154,7 @@ class ModeratorController extends Controller
                 throw ValidationException::withMessages(['respuesta' => 'Este reporte ya fue resuelto.']);
             }
             $item->forceFill(['estado' => 'resuelto', 'respuesta' => $data['respuesta'], 'id_moderador' => $request->user()->id, 'fecha_resolucion' => now()])->save();
-            $item->usuario?->notify(new BuyerActivityNotification('Revisamos tu reporte', $data['respuesta'], route('comprador.notificaciones')));
+            $item->usuario?->notify(new BuyerActivityNotification('Revisamos su reporte', $data['respuesta'], route('comprador.notificaciones')));
             $request->attributes->set('staff_activity', ['accion' => 'Resolvió un reporte', 'descripcion' => 'Resolvió el reporte #'.$item->id.' sobre '.$item->tipo.' #'.$item->id_contenido.'.', 'tipo_objeto' => 'reporte', 'id_objeto' => $item->id]);
         });
 

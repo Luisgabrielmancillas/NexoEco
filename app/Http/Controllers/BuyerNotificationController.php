@@ -18,7 +18,7 @@ class BuyerNotificationController extends Controller
 
         return response()->json([
             'unread' => $request->user()->unreadNotifications()->count(),
-            'latest' => $latest ? ['id' => $latest->id, 'title' => $latest->data['titulo'] ?? 'Novedad en tu cuenta', 'url' => $latest->data['url'] ?? '', 'unread' => $latest->read_at === null] : null,
+            'latest' => $latest ? ['id' => $latest->id, 'title' => $latest->data['titulo'] ?? 'Novedad en su cuenta', 'url' => $latest->data['url'] ?? '', 'unread' => $latest->read_at === null] : null,
         ])->header('Cache-Control', 'no-store, private');
     }
 
@@ -41,6 +41,6 @@ class BuyerNotificationController extends Controller
     {
         $request->user()->unreadNotifications()->update(['read_at' => now()]);
 
-        return back()->with('status', 'Todas tus notificaciones están marcadas como leídas.');
+        return back()->with('status', 'Todas sus notificaciones están marcadas como leídas.');
     }
 }

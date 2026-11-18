@@ -14,7 +14,7 @@ class CheckSubscription
         // Verifica si el usuario NO tiene una suscripción activa
         if (! $request->user() || ! app(SellerBenefits::class)->subscription($request->user())) {
             return redirect()->route('vendedor.suscripcion.index')
-                ->with('error', 'Esta sección es exclusiva de los planes Impulso y Pro. ¡Mejora tu plan para usarla!');
+                ->with('error', 'Esta sección es exclusiva de los planes Impulso y Pro. ¡Mejora su plan para usarla!');
         }
 
         return $next($request);

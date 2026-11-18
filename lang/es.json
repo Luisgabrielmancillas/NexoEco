@@ -1,0 +1,22 @@
+{
+  "Showing": "Mostrando",
+  "to": "a",
+  "of": "de",
+  "results": "resultados",
+  "Go to page :page": "Ir a la página :page",
+  "Pagination Navigation": "Navegación de páginas",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Forbidden": "Acceso no permitido",
+  "Not Found": "Página no encontrada",
+  "Page Expired": "La sesión ha caducado",
+  "Too Many Requests": "Demasiadas solicitudes",
+  "Server Error": "Error del servidor",
+  "Service Unavailable": "Servicio no disponible",
+  "Unauthorized": "Debe iniciar sesión",
+  "Payment Required": "Se requiere un pago",
+  "The given data was invalid.": "Los datos proporcionados no son válidos.",
+  "This action is unauthorized.": "No tiene autorización para realizar esta acción.",
+  "Unauthenticated.": "Debe iniciar sesión.",
+  "passwords.sent": "Se envió el enlace para restablecer su contraseña."
+}

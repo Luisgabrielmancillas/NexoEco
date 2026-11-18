@@ -39,10 +39,10 @@ class ProfileUpdateRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'Escribe tu nombre completo.',
-            'name.max' => 'Tu nombre debe contener como máximo 150 caracteres.',
-            'email.required' => 'Escribe tu correo electrónico.',
-            'email.email' => 'Escribe un correo electrónico válido.',
+            'name.required' => 'Escriba su nombre completo.',
+            'name.max' => 'Su nombre debe contener como máximo 150 caracteres.',
+            'email.required' => 'Escriba su correo electrónico.',
+            'email.email' => 'Escriba un correo electrónico válido.',
             'email.unique' => 'Este correo ya está registrado en otra cuenta.',
             'email.max' => 'El correo debe contener como máximo 255 caracteres.',
         ];

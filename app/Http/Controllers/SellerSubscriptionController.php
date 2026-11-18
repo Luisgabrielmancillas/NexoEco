@@ -36,7 +36,7 @@ class SellerSubscriptionController extends Controller
     {
         $data = $request->validate(['plan' => ['required', Rule::in(SellerSubscription::PAID_PLANS)], 'acepto_renovacion' => ['accepted']]);
         if (! $request->user()->tiendas()->exists()) {
-            return redirect()->route('vendedor.tienda.create')->withErrors(['suscripcion' => 'Primero crea tu tienda para contratar una promoción.']);
+            return redirect()->route('vendedor.tienda.create')->withErrors(['suscripcion' => 'Primero crea su tienda para contratar una promoción.']);
         }
         if (! $payments->available()) {
             return back()->withErrors(['suscripcion' => 'La contratación de planes estará disponible próximamente.']);
@@ -45,7 +45,7 @@ class SellerSubscriptionController extends Controller
             User::whereKey($request->user()->id)->lockForUpdate()->firstOrFail();
             $open = SellerSubscription::where('user_id', $request->user()->id)->paid()->where(fn ($q) => $q->where('status', '!=', 'cancelled')->orWhere('paid_until', '>', now()))->latest()->first();
             if ($open && ($open->status !== 'pending' || $open->plan !== $data['plan'])) {
-                throw ValidationException::withMessages(['suscripcion' => 'Ya tienes una suscripción. Cancela su renovación y espera a que termine el periodo pagado antes de contratar otro plan. Si está pendiente, cancélala para elegir otro.']);
+                throw ValidationException::withMessages(['suscripcion' => 'Ya tiene una suscripción. Cancela su renovación y espera a que termine el periodo pagado antes de contratar otro plan. Si está pendiente, cancélala para elegir otro.']);
             }
 
             return $open ?? SellerSubscription::create(['user_id' => $request->user()->id, 'plan' => $data['plan'], 'amount' => config('subscriptions.plans.'.$data['plan'].'.price'), 'currency' => 'MXN']);
@@ -55,7 +55,7 @@ class SellerSubscriptionController extends Controller
                 return $payments->checkout(SellerSubscription::whereKey($subscription->id)->lockForUpdate()->firstOrFail());
             });
         } catch (ConnectionException|RequestException $e) {
-            return back()->withErrors(['suscripcion' => 'No pudimos conectar con Mercado Pago. Puedes reintentar con el mismo plan; conservamos tu solicitud.']);
+            return back()->withErrors(['suscripcion' => 'No pudimos conectar con Mercado Pago. Puede reintentar con el mismo plan; conservamos su solicitud.']);
         }
 
         return redirect()->away($url);
@@ -72,10 +72,10 @@ class SellerSubscriptionController extends Controller
         try {
             DB::transaction(fn () => $payments->sync(SellerSubscription::whereKey($subscription->id)->lockForUpdate()->firstOrFail()));
         } catch (ConnectionException|RequestException $e) {
-            return redirect()->route('vendedor.suscripcion.index')->withErrors(['suscripcion' => 'No pudimos consultar el pago. Actualiza el estado en unos momentos.']);
+            return redirect()->route('vendedor.suscripcion.index')->withErrors(['suscripcion' => 'No pudimos consultar el pago. Actualice el estado en unos momentos.']);
         }
 
-        return redirect()->route('vendedor.suscripcion.index')->with('success', $subscription->fresh()->entitled() ? 'Tu plan está activo. Ya puedes elegir los productos que quieres promocionar.' : 'Estado actualizado. Los beneficios se activan al confirmar el pago; autorizar la suscripción puede tomar unos minutos.');
+        return redirect()->route('vendedor.suscripcion.index')->with('success', $subscription->fresh()->entitled() ? 'Su plan está activo. Ya puede elegir los productos que desea promocionar.' : 'Estado actualizado. Los beneficios se activan al confirmar el pago; autorizar la suscripción puede tomar unos minutos.');
     }
 
     public function cancel(Request $request, SellerSubscription $subscription, MercadoPagoSubscriptions $payments)
@@ -88,10 +88,10 @@ class SellerSubscriptionController extends Controller
                 $payments->cancel(SellerSubscription::whereKey($subscription->id)->lockForUpdate()->firstOrFail());
             });
         } catch (ConnectionException|RequestException $e) {
-            return back()->withErrors(['suscripcion' => 'Mercado Pago no confirmó la cancelación. Tu renovación sigue vigente; vuelve a intentarlo.']);
+            return back()->withErrors(['suscripcion' => 'Mercado Pago no confirmó la cancelación. Su renovación sigue vigente; vuelva a intentarlo.']);
         }
 
-        return redirect()->route('vendedor.suscripcion.index')->with('success', 'Renovación cancelada. Conservas los beneficios hasta que termine tu periodo pagado.');
+        return redirect()->route('vendedor.suscripcion.index')->with('success', 'Renovación cancelada. Conservas los beneficios hasta que termine su periodo pagado.');
     }
 
     public function promote(Request $request, Producto $producto)
@@ -102,7 +102,7 @@ class SellerSubscriptionController extends Controller
             User::whereKey($request->user()->id)->lockForUpdate()->firstOrFail();
             $subscription = SellerSubscription::where('user_id', $request->user()->id)->entitled()->latest()->lockForUpdate()->first();
             if (! $subscription) {
-                throw ValidationException::withMessages(['promocion' => 'Necesitas un plan activo para promocionar productos.']);
+                throw ValidationException::withMessages(['promocion' => 'Necesita un plan activo para promocionar productos.']);
             }
             if (! $request->boolean('promoted')) {
                 $subscription->products()->detach($producto->getKey());
@@ -113,7 +113,7 @@ class SellerSubscriptionController extends Controller
                 return;
             }
             if ($subscription->products()->count() >= $subscription->planDetails()['product_limit']) {
-                throw ValidationException::withMessages(['promocion' => 'Llegaste al límite de productos de tu plan. Quita una promoción para agregar otra.']);
+                throw ValidationException::withMessages(['promocion' => 'Ha llegado al límite de productos de su plan. Quite una promoción para agregar otra.']);
             }
             $subscription->products()->attach($producto->getKey());
         });
@@ -135,7 +135,7 @@ class SellerSubscriptionController extends Controller
     public function activarPlanGratuito(Request $request)
     {
         if (! $request->user()->tiendas()->exists()) {
-            return redirect()->route('vendedor.tienda.create')->withErrors(['suscripcion' => 'Primero crea tu tienda para activar un plan.']);
+            return redirect()->route('vendedor.tienda.create')->withErrors(['suscripcion' => 'Primero crea su tienda para activar un plan.']);
         }
 
         DB::transaction(function () use ($request) {
@@ -144,11 +144,11 @@ class SellerSubscriptionController extends Controller
                 ->where(fn ($q) => $q->where('status', '!=', 'cancelled')->orWhere('paid_until', '>', now()))
                 ->exists();
             if ($open) {
-                throw ValidationException::withMessages(['suscripcion' => 'Ya tienes una suscripción de pago. Cancela su renovación y espera a que termine el periodo para cambiar al plan gratuito.']);
+                throw ValidationException::withMessages(['suscripcion' => 'Ya tiene una suscripción de pago. Cancela su renovación y espera a que termine el periodo para cambiar al plan gratuito.']);
             }
             // Básico is the default account level, not a paid or renewable subscription.
         });
 
-        return redirect()->route('vendedor.suscripcion.index')->with('success', 'Tu plan Básico está disponible sin pagos ni renovación. Puedes elegir Impulso o Pro cuando lo necesites.');
+        return redirect()->route('vendedor.suscripcion.index')->with('success', 'Su plan Básico está disponible sin pagos ni renovación. Puede elegir Impulso o Pro cuando lo necesite.');
     }
 }

@@ -37,9 +37,9 @@ test('password recovery and failed login communicate in Spanish even with an Eng
     app()->setLocale('en');
     $this->get(route('password.request'))->assertOk()->assertSee('Recuperar contraseña')->assertSee('lang="es"', false);
     $this->from(route('login'))->post(route('login'), ['email' => $this->admin->email, 'password' => 'incorrecta'])
-        ->assertSessionHasErrors(['email' => 'El correo o la contraseña no son correctos. Revisa tus datos e intenta de nuevo.']);
+        ->assertSessionHasErrors(['email' => 'El correo o la contraseña no son correctos. Revise sus datos e intente de nuevo.']);
     $this->post(route('password.email'), ['email' => 'no-existe@example.test'])
-        ->assertSessionHasErrors(['email' => 'No encontramos una cuenta con ese correo. Revisa la dirección o crea una cuenta.']);
+        ->assertSessionHasErrors(['email' => 'No encontramos una cuenta con ese correo. Revise la dirección o cree una cuenta.']);
 });
 
 test('a mail transport outage keeps recovery retryable without an error page', function () {

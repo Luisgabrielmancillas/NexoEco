@@ -7,8 +7,8 @@
 @endphp
 <section class="store-directions-card" aria-label="Cómo llegar a {{ $tienda->nombre_tienda }}">
     <span class="directions-icon"><x-seller-icon name="pin"/></span>
-    <div class="directions-content"><strong>{{ $storeDistance !== null ? 'A '.number_format($storeDistance, 1).' km de tu ubicación guardada' : 'Visita este negocio' }}</strong>
-        <p>@if($storeDistance !== null)@if($storeDistance > config('discovery.nearby_radius_km'))Esta tienda está lejos del punto guardado. @endif Distancia en línea recta. Consulta la ruta por calles antes de salir.@elseif(!$storePoint){{ $tienda->direccion ? 'Consulta la dirección en Google Maps.' : 'La tienda todavía no ha registrado su ubicación.' }}@else Guarda tu punto en el mapa para calcular la ruta.@endif</p>
+    <div class="directions-content"><strong>{{ $storeDistance !== null ? 'Se encuentra a '.($storeDistance < 1 ? number_format($storeDistance * 1000, 0).' metros' : number_format($storeDistance, 1).' km').' de su ubicación guardada' : 'Visita este negocio' }}</strong>
+        <p>@if($storeDistance !== null)@if($storeDistance > config('discovery.nearby_radius_km'))Esta tienda está lejos del punto guardado. @endif Distancia en línea recta. Consulte la ruta por calles antes de salir.@elseif(!$storePoint){{ $tienda->direccion ? 'Consulte la dirección en Google Maps.' : 'La tienda todavía no ha registrado su ubicación.' }}@else Guarde su punto en el mapa para calcular la ruta.@endif</p>
         <div class="directions-actions">
             @if($originPoint && $storePoint)<button type="button" class="buyer-button" data-store-route data-route-url="{{ route('tiendas.ruta', $tienda) }}" data-store-name="{{ $tienda->nombre_tienda }}" data-maps-url="{{ $mapsUrl }}" data-dialog-open="store-route-dialog">Ver ruta y cómo llegar</button>
             @elseif($storePoint)<button type="button" class="buyer-button secondary" data-dialog-open="buyer-location-dialog">Elegir mi ubicación</button>@endif

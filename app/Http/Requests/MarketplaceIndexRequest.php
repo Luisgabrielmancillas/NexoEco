@@ -34,7 +34,7 @@ class MarketplaceIndexRequest extends FormRequest
     {
         $this->merge([
             'q' => $this->filled('q')
-                ? trim((string) $this->input('q'))
+                ? (is_string($this->input('q')) ? trim($this->input('q')) : $this->input('q'))
                 : null,
         ]);
     }

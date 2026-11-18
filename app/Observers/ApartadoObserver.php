@@ -11,7 +11,7 @@ class ApartadoObserver
     {
         $apartado->seller?->notify(new BuyerActivityNotification(
             'Nueva solicitud de apartado',
-            ($apartado->buyer?->name ?? 'Un comprador').' inició un apartado de '.$apartado->producto_nombre.'. El anticipo aún está pendiente de confirmación.',
+            ($apartado->buyer?->name ?? 'Un comprador').' inició un apartado de '.$apartado->producto_nombre.($apartado->provider === 'directo' ? '. Apartado sin cobro; confirme la disponibilidad y acuerde la entrega con el comprador.' : '. El anticipo aún está pendiente de confirmación.'),
             route('vendedor.apartados.index'),
             ['event' => 'apartado.created', 'apartado_id' => $apartado->id],
         ));

@@ -57,7 +57,7 @@ class SellerRegistrationService
                     SolicitudVendedor::ESTADO_REQUIERE_CORRECCION,
                 ], true)) {
                     throw ValidationException::withMessages([
-                        'documentos' => 'Tu solicitud ya fue enviada y no puede modificarse en este momento.',
+                        'documentos' => 'Su solicitud ya fue enviada y no puede modificarse en este momento.',
                     ]);
                 }
                 $correction = $solicitud->estado === SolicitudVendedor::ESTADO_REQUIERE_CORRECCION;
@@ -107,8 +107,8 @@ class SellerRegistrationService
                 ]);
 
                 $user->notify(new \App\Notifications\BuyerActivityNotification(
-                    'Tu cuenta de vendedor está en revisión',
-                    'Recibimos tus datos y documentos. Puedes comprar mientras revisamos tu solicitud.',
+                    'Su cuenta de vendedor está en revisión',
+                    'Recibimos sus datos y documentos. Puede comprar mientras revisamos su solicitud.',
                     route('vendedor.register')
                 ));
                 DB::afterCommit(function () use ($solicitud, $correction) {

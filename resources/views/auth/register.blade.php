@@ -625,20 +625,20 @@
 
 
                         <h1 class="register-intro-title">
-                            Descubre lo mejor de tu comunidad
+                            Descubra lo mejor de su comunidad
                         </h1>
 
 
                         <p class="register-intro-text">
-                            Crea tu cuenta de comprador y descubre productos locales en NexoEco.
+                            Crea su cuenta de comprador y descubre productos locales en NexoEco.
                         </p>
 
 
                         <div class="register-seller-cta">
                             <span class="register-seller-eyebrow">PARA EMPRENDEDORES</span>
                             <h2>Vende con nosotros</h2>
-                            <p>Haz crecer tu negocio en NexoEco. Crea tu cuenta de vendedor y completa tu documentación paso a paso.</p>
-                            <a href="{{ route('vendedor.register') }}">Regístrate como vendedor <span aria-hidden="true">→</span></a>
+                            <p>Haga crecer su negocio en NexoEco. Cree su cuenta de vendedor y complete su documentación paso a paso.</p>
+                            <a href="{{ route('vendedor.register') }}">Regístrese como vendedor <span aria-hidden="true">→</span></a>
                         </div>
 
                     </div>
@@ -659,7 +659,7 @@
                         </h2>
 
                         <p class="register-card-subtitle">
-                            Completa tus datos. Te tomará menos
+                            Complete sus datos. Le tomará menos
                             de un minuto.
                         </p>
 
@@ -742,7 +742,7 @@
                                         has-error
                                     @enderror
                                 "
-                                placeholder="tu@correo.com"
+                                placeholder="su@correo.com"
                                 autocomplete="email"
                                 maxlength="255"
                                 required
@@ -842,7 +842,7 @@
                                     type="password"
                                     name="password_confirmation"
                                     class="form-input"
-                                    placeholder="Escribe nuevamente tu contraseña"
+                                    placeholder="Escriba nuevamente su contraseña"
                                     autocomplete="new-password"
                                     required
                                 >
@@ -880,7 +880,7 @@
 
                         <div class="register-login">
 
-                            ¿Ya tienes una cuenta?
+                            ¿Ya tiene una cuenta?
 
                             <a href="{{ route('login') }}">
                                 Iniciar sesión
@@ -890,7 +890,7 @@
 
 
                         <div class="register-terms">
-                            Al crear tu cuenta podrás descubrir y comprar productos de tu comunidad.
+                            Al crear su cuenta podrá descubrir y comprar productos de su comunidad.
                         </div>
 
                     </form>

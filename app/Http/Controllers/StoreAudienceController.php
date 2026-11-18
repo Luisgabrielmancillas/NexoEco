@@ -27,13 +27,13 @@ class StoreAudienceController extends Controller
             abort_unless($tienda->user?->activo && $tienda->user->tieneTipo('vendedor'), 404);
             $added = DB::table('store_follows')->insertOrIgnore(['user_id' => $request->user()->id, 'id_tienda' => $tienda->getKey(), 'created_at' => now(), 'updated_at' => now()]);
             if ($added) {
-                $tienda->user->notify(new \App\Notifications\BuyerActivityNotification('Nuevo seguidor', 'Un comprador empezó a seguir tu tienda.', route('vendedor.dashboard')));
+                $tienda->user->notify(new \App\Notifications\BuyerActivityNotification('Nuevo seguidor', 'Un comprador empezó a seguir su tienda.', route('vendedor.dashboard')));
             }
         } else {
             $request->user()->followedStores()->detach($tienda->getKey());
         }
 
-        return back()->with('success', $request->boolean('following') ? 'Ahora sigues esta tienda. Recibirás sus novedades en tus notificaciones de NexoEco.' : 'Dejaste de seguir esta tienda.');
+        return back()->with('success', $request->boolean('following') ? 'Ahora sigues esta tienda. Recibirás sus novedades en sus notificaciones de NexoEco.' : 'Dejaste de seguir esta tienda.');
     }
 
     public function index(Request $request, SellerBenefits $benefits)
@@ -53,14 +53,14 @@ class StoreAudienceController extends Controller
         $store = $request->user()->tiendas()->orderBy('id_tienda')->firstOrFail();
         $publishAt = filled($data['publish_at'] ?? null) ? Carbon::createFromFormat('Y-m-d\TH:i', $data['publish_at'], 'America/Mexico_City')->startOfMinute()->utc() : now();
         if ($publishAt->isFuture() && $subscription->plan !== 'pro') {
-            throw ValidationException::withMessages(['publish_at' => 'Programar novedades requiere Pro. Con Impulso puedes publicarlas ahora.']);
+            throw ValidationException::withMessages(['publish_at' => 'Programar novedades requiere Pro. Con Impulso puede publicarlas ahora.']);
         }
         DB::transaction(function () use ($request, $data, $subscription, $store, $publishAt, $audience) {
             $update = StoreUpdate::create(['user_id' => $request->user()->id, 'subscription_id' => $subscription->id, 'id_tienda' => $store->getKey(), 'title' => $data['title'], 'body' => $data['body'], 'publish_at' => $publishAt]);
             $audience->publish($update);
         });
 
-        return back()->with('success', $publishAt->isFuture() ? 'Novedad programada. Se publicará si tu suscripción sigue activa en esa fecha.' : 'Novedad publicada para quienes siguen tu tienda.');
+        return back()->with('success', $publishAt->isFuture() ? 'Novedad programada. Se publicará si su suscripción sigue activa en esa fecha.' : 'Novedad publicada para quienes siguen su tienda.');
     }
 
     public function destroy(Request $request, StoreUpdate $update)

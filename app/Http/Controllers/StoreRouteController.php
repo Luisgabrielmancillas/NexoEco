@@ -17,7 +17,7 @@ class StoreRouteController extends Controller
         $origin = $discovery->position($discovery->location($request));
         $destination = $discovery->position(['latitud' => $tienda->latitud, 'longitud' => $tienda->longitud]);
         if (! $origin || ! $destination) {
-            return response()->json(['message' => 'Guarda tu punto en el mapa y comprueba que la tienda tenga una ubicación para calcular la ruta.'], 422)->header('Cache-Control', 'no-store, private');
+            return response()->json(['message' => 'Guarde su punto en el mapa y comprueba que la tienda tenga una ubicación para calcular la ruta.'], 422)->header('Cache-Control', 'no-store, private');
         }
         $points = $origin[1].','.$origin[0].';'.$destination[1].','.$destination[0];
         try {
@@ -49,7 +49,7 @@ class StoreRouteController extends Controller
 
     private function unavailable()
     {
-        return response()->json(['message' => 'No pudimos calcular la ruta en este momento. Puedes consultar cómo llegar en Google Maps.'], 503)->header('Cache-Control', 'no-store, private');
+        return response()->json(['message' => 'No pudimos calcular la ruta en este momento. Puede consultar cómo llegar en Google Maps.'], 503)->header('Cache-Control', 'no-store, private');
     }
 
     private function instruction(array $step): string
@@ -58,15 +58,15 @@ class StoreRouteController extends Controller
         $direction = match ($maneuver['modifier'] ?? '') {
             'left' => 'a la izquierda', 'right' => 'a la derecha', 'slight left' => 'ligeramente a la izquierda',
             'slight right' => 'ligeramente a la derecha', 'sharp left' => 'con un giro cerrado a la izquierda',
-            'sharp right' => 'con un giro cerrado a la derecha', 'uturn' => 'y da vuelta en U', default => 'recto',
+            'sharp right' => 'con un giro cerrado a la derecha', 'uturn' => 'y realice una vuelta en U', default => 'recto',
         };
         $action = match ($maneuver['type'] ?? '') {
-            'depart' => 'Comienza el recorrido', 'arrive' => 'Llegaste a la tienda',
-            'turn', 'end of road' => 'Gira '.$direction, 'new name', 'continue' => 'Continúa '.$direction,
-            'merge' => 'Incorpórate '.$direction, 'on ramp' => 'Toma la incorporación '.$direction,
-            'off ramp' => 'Toma la salida '.$direction, 'fork' => 'Mantente '.$direction,
-            'roundabout', 'rotary' => 'En la glorieta, toma '.(isset($maneuver['exit']) ? 'la salida '.$maneuver['exit'] : 'la salida indicada'),
-            'exit roundabout', 'exit rotary' => 'Sal de la glorieta', default => 'Sigue '.$direction,
+            'depart' => 'Comience el recorrido', 'arrive' => 'Ha llegado a la tienda',
+            'turn', 'end of road' => 'Gire '.$direction, 'new name', 'continue' => 'Continúe '.$direction,
+            'merge' => 'Incorpórese '.$direction, 'on ramp' => 'Tome la incorporación '.$direction,
+            'off ramp' => 'Tome la salida '.$direction, 'fork' => 'Manténgase '.$direction,
+            'roundabout', 'rotary' => 'En la glorieta, tome '.(isset($maneuver['exit']) ? 'la salida '.$maneuver['exit'] : 'la salida indicada'),
+            'exit roundabout', 'exit rotary' => 'Salga de la glorieta', default => 'Continúe '.$direction,
         };
 
         return $action.(! empty($step['name']) && ($maneuver['type'] ?? '') !== 'arrive' ? ' por '.$step['name'] : '').'.';

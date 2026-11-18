@@ -25,7 +25,7 @@ export function initializeBuyerLocation() {
             const response = await fetch(form.action, { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } });
             const result = response.headers.get('content-type')?.includes('application/json') ? await response.json() : null;
             if (!response.ok || !result?.label) {
-                throw new Error(result?.errors ? Object.values(result.errors).flat().join(' ') : [401, 419].includes(response.status) ? 'Tu sesión expiró. Recarga la página e inténtalo de nuevo.' : 'No se pudo guardar la ubicación. Inténtalo de nuevo.');
+                throw new Error(result?.errors ? Object.values(result.errors).flat().join(' ') : [401, 419].includes(response.status) ? 'Su sesión expiró. Recargue la página e inténtelo de nuevo.' : 'No se pudo guardar la ubicación. Inténtelo de nuevo.');
             }
             document.querySelectorAll('.market-location-value').forEach((label) => { label.textContent = result.label; });
             document.querySelectorAll('[data-dialog-open="buyer-location-dialog"]').forEach((button) => button.setAttribute('aria-label', `Cambiar ubicación: ${result.label}`));

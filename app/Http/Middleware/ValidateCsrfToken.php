@@ -20,12 +20,12 @@ class ValidateCsrfToken extends \Illuminate\Foundation\Http\Middleware\ValidateC
             // Return within the web pipeline so StartSession persists the current
             // token and cookie, including sessions restored by a remember cookie.
             if ($request->routeIs('logout') && ! $request->user()) {
-                return redirect('/')->header('Cache-Control', 'no-store, private');
+                return redirect('/')->header('Cache-Control', 'no-store, no-cache, must-revalidate, private, max-age=0');
             }
 
             return response()->view('errors.419', [
                 'logoutRecovery' => $request->routeIs('logout'),
-            ], 419)->header('Cache-Control', 'no-store, private');
+            ], 419)->header('Cache-Control', 'no-store, no-cache, must-revalidate, private, max-age=0');
         }
     }
 }

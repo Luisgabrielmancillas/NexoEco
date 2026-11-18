@@ -23,6 +23,10 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         $user = $request->user();
+        $guestLocation = $request->session()->pull('buyer_location');
+        if (! $user->ubicacion_comprador && is_array($guestLocation) && ! $user->tieneTipo('administrador') && ! $user->tieneTipo('moderador')) {
+            $user->forceFill(['ubicacion_comprador' => $guestLocation])->save();
+        }
 
         if (! $user->hasVerifiedEmail()) {
             return redirect()->route('verification.notice');

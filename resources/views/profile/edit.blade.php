@@ -6,9 +6,9 @@
     $iniciales = collect(preg_split('/\s+/u', trim($nombre)))->filter()->take(2)->map(fn ($parte) => mb_strtoupper(mb_substr($parte, 0, 1)))->implode('');
 @endphp
 <div class="nexo-container"><main class="buyer-page account-page">
-    <span class="buyer-eyebrow">{{ $user->tieneTipo('administrador') ? 'Administración · Perfil personal' : 'Tu espacio en NexoEco' }}</span>
+    <span class="buyer-eyebrow">{{ $user->tieneTipo('administrador') ? 'Administración · Perfil personal' : 'Su espacio en NexoEco' }}</span>
     <h1>Mi cuenta</h1>
-    <p class="buyer-description">Cuida tus datos, administra tu acceso y sigue conectando con tu comunidad.</p>
+    <p class="buyer-description">Supervise sus datos, administra su acceso y sigue conectando con su comunidad.</p>
     <div class="account-layout">
         <aside>
             <div class="buyer-panel account-summary">
@@ -31,9 +31,9 @@
                 </nav>
             </div>
             @if($user->tieneTipo('administrador'))
-                <div class="buyer-notice"><h2>Tu cuenta administrativa</h2>Actualiza tus datos personales y protege tu acceso al panel.<br><a class="buyer-text-link" href="{{ route('administrador.dashboard') }}">Volver a administración</a></div>
+                <div class="buyer-notice"><h2>Su cuenta administrativa</h2>Actualice sus datos personales y protege su acceso al panel.<br><a class="buyer-text-link" href="{{ route('administrador.dashboard') }}">Volver a administración</a></div>
             @else
-                <div class="buyer-notice"><h2>Una cuenta, toda tu comunidad</h2>Administra tus datos, tu seguridad y tus consultas de soporte.<br><a class="buyer-text-link" href="{{ route('comprador.dashboard') }}">Volver al marketplace</a></div>
+                <div class="buyer-notice"><h2>Una cuenta, toda su comunidad</h2>Administra sus datos, su seguridad y sus consultas de soporte.<br><a class="buyer-text-link" href="{{ route('comprador.dashboard') }}">Volver al mercado local</a></div>
             @endif
         </aside>
         <div class="account-content">

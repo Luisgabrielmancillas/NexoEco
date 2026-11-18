@@ -51,7 +51,7 @@ test('reservation product retries are idempotent and invalid input saves nothing
     $data = ['creation_token' => (string) \Illuminate\Support\Str::uuid(), 'nombre_producto' => 'Taza con apartado', 'descripcion' => 'Hecha a mano.', 'precio' => '200.00', 'id_categoria' => Categoria::where('nombre_categoria', 'Cerámica')->value('id_categoria'), 'apartados_activos' => 1, 'apartado_monto' => '250.00', 'apartado_condiciones' => 'Recoger en siete días.', 'imagen' => UploadedFile::fake()->image('taza.jpg', 200, 200)];
     $this->actingAs($this->seller)->post(route('vendedor.productos.store'), $data)->assertSessionHasErrors('apartado_monto');
     $this->assertDatabaseCount('productos', 0);
-    $data['apartado_monto'] = '50.00';
+    $data['apartado_monto'] = '0.00';
     $this->post(route('vendedor.productos.store'), $data)->assertSessionHasNoErrors()->assertRedirect(route('vendedor.productos.index'));
     $this->assertDatabaseCount('productos', 1);
     $this->post(route('vendedor.productos.store'), ['creation_token' => $data['creation_token']])->assertRedirect(route('vendedor.productos.index'));
@@ -78,7 +78,7 @@ test('only the store owner can reply and buyer sees the reply in history', funct
     $this->actingAs($this->seller)->get(route('vendedor.opiniones'))->assertOk()->assertSee('Excelente atención');
     $this->put(route('vendedor.opiniones.reply', $opinion), ['respuesta_vendedor' => 'Gracias por tu visita'])->assertSessionHasNoErrors();
     expect($opinion->fresh()->respuesta_vendedor)->toBe('Gracias por tu visita');
-    expect($this->buyer->notifications()->where('data->titulo', 'El vendedor respondió tu opinión')->count())->toBe(1);
+    expect($this->buyer->notifications()->where('data->titulo', 'El vendedor respondió su opinión')->count())->toBe(1);
     $this->actingAs($this->buyer)->get(route('comprador.opiniones'))->assertOk()->assertSee('Gracias por tu visita');
     $this->get(route('tiendas.show', $shop))->assertOk()->assertSee('Gracias por tu visita');
 });
@@ -90,7 +90,7 @@ test('favorites and reviews notify sellers without duplicate favorite notices', 
     $this->post(route('comprador.favoritos.store', ['tipo' => 'tiendas', 'id' => $shop->getKey()]));
     expect($this->seller->notifications()->where('data->titulo', 'Nuevo favorito')->count())->toBe(1);
     $this->post(route('comprador.opiniones.store', ['tipo' => 'tiendas', 'id' => $shop->getKey()]), ['calificacion' => 5, 'comentario' => 'Excelente atención'])->assertSessionHasNoErrors();
-    expect($this->seller->notifications()->where('data->titulo', 'Nueva opinión en tu tienda')->count())->toBe(1);
+    expect($this->seller->notifications()->where('data->titulo', 'Nueva opinión en su tienda')->count())->toBe(1);
 });
 
 test('failed product publication rolls back the product and uploaded image', function () {
@@ -116,7 +116,7 @@ test('only approved sellers see the shop link beside logout and get the initial 
     foreach (['vendedor.dashboard', 'vendedor.productos.index', 'vendedor.productos.create'] as $route) {
         $this->get(route($route))->assertRedirect(route('vendedor.tienda.create'));
     }
-    $this->get(route('vendedor.tienda.create'))->assertOk()->assertSee('Crea tu tienda en NexoEco')->assertSee('data-shop-map', false)->assertSee('Navegación de mi tienda')->assertDontSee('Navegación del comprador');
+    $this->get(route('vendedor.tienda.create'))->assertOk()->assertSee('Crea su tienda en NexoEco')->assertSee('data-shop-map', false)->assertSee('Navegación de mi tienda')->assertDontSee('Navegación del comprador');
 });
 
 test('seller routes reject anonymous pending unverified inactive and administrator accounts', function () {
@@ -147,7 +147,7 @@ test('shop creation persists ownership normalized hours and brand images then op
     expect($shop->id_vendedor)->toBe($this->seller->id)->and($shop->fecha_creacion->isToday())->toBeTrue()
         ->and($shop->horarios['lunes'])->toBe(['abierto' => true, 'inicio' => '22:00', 'fin' => '02:00'])
         ->and($shop->horarios['martes'])->toBe(['abierto' => false, 'inicio' => null, 'fin' => null]);
-    $this->get(route('vendedor.dashboard'))->assertOk()->assertSee('Cerámica del puerto')->assertSee('Sin calificaciones')->assertSee('Datos de tu actividad real')->assertSee('22:00 – 02:00');
+    $this->get(route('vendedor.dashboard'))->assertOk()->assertSee('Cerámica del puerto')->assertSee('Sin calificaciones')->assertSee('Datos de su actividad real')->assertSee('22:00 – 02:00');
     $this->get(route('vendedor.tienda.create'))->assertRedirect(route('vendedor.dashboard'));
     $this->get(route('tiendas.show', $shop))->assertOk()->assertSee('Avenida México 10')->assertSee('Horario de atención')->assertSee('export/embed.html', false)->assertSee($shop->portada_tienda, false);
     auth()->logout();

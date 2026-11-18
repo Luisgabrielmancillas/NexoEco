@@ -67,7 +67,7 @@ class StoreBusinessRequest extends FormRequest
                 }
             }
             if (! $open) {
-                $validator->errors()->add('horarios', 'Selecciona al menos un día de atención.');
+                $validator->errors()->add('horarios', 'Seleccione al menos un día de atención.');
             }
         });
     }
@@ -81,8 +81,8 @@ class StoreBusinessRequest extends FormRequest
     {
         return [
             'required' => 'El campo :attribute es obligatorio.',
-            'email' => 'Escribe un correo válido en :attribute.',
-            'url' => 'Escribe una dirección web que empiece con https:// o http://.',
+            'email' => 'Escriba un correo válido en :attribute.',
+            'url' => 'Escriba una dirección web que empiece con https:// o http://.',
             'logo.image' => 'El logo debe ser una imagen.',
             'portada.image' => 'La portada debe ser una imagen.',
             'logo.max' => 'El logo debe pesar como máximo 3 MB.',

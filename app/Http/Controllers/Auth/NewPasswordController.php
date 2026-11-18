@@ -35,12 +35,12 @@ class NewPasswordController extends Controller
             'email' => ['required', 'email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ], [
-            'token.required' => 'Abre el enlace de recuperación que recibiste por correo.',
-            'email.required' => 'Escribe el correo de tu cuenta.',
-            'email.email' => 'Escribe un correo electrónico válido.',
-            'password.required' => 'Escribe tu nueva contraseña.',
+            'token.required' => 'Abra el enlace de recuperación que recibiste por correo.',
+            'email.required' => 'Escriba el correo de su cuenta.',
+            'email.email' => 'Escriba un correo electrónico válido.',
+            'password.required' => 'Escriba su nueva contraseña.',
             'password.confirmed' => 'Las contraseñas no coinciden.',
-            'password.min' => 'Usa al menos 8 caracteres en tu contraseña.',
+            'password.min' => 'Usa al menos 8 caracteres en su contraseña.',
         ]);
 
         // Here we will attempt to reset the user's password. If it is successful we

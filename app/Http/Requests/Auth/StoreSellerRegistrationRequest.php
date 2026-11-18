@@ -34,7 +34,7 @@ class StoreSellerRegistrationRequest extends StoreSolicitudVendedorRequest
     {
         return array_merge(parent::messages(), RegistrationPassword::messages(), [
             'email.email' => 'Ingresa un correo electrónico válido.',
-            'email.unique' => 'Este correo ya tiene una cuenta. Inicia sesión para continuar tu registro como vendedor.',
+            'email.unique' => 'Este correo ya tiene una cuenta. Inicie sesión para continuar su registro como vendedor.',
         ]);
     }
 }

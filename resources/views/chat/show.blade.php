@@ -9,13 +9,13 @@
         <p class="p-4" data-chat-reconnect hidden><a class="seller-button secondary" href="{{ route('chat.show', $chat) }}">Recargar conversación e iniciar sesión</a></p>
         <button type="button" class="chat-history" data-chat-history hidden>Cargar mensajes anteriores</button>
         <div class="chat-messages" data-chat-messages role="log" aria-live="polite" aria-label="Mensajes de la conversación"></div>
-        @if($sellerArea)<div class="growth-quick-replies"><span>Respuestas rápidas</span>@foreach($quickReplies as $reply)<button type="button" class="seller-button secondary small" data-quick-reply="{{ strtr($reply->body, ['{comprador}' => $chat->buyer->name, '{producto}' => $chat->producto?->nombre_producto ?? 'este producto']) }}">{{ $reply->title }}</button>@endforeach<a class="seller-text-link" href="{{ route('vendedor.herramientas.index') }}#respuestas">{{ $subscription ? 'Administrar respuestas' : 'Conoce las herramientas de los planes' }}</a></div>@endif
+        @if($sellerArea)<div class="growth-quick-replies"><span>Respuestas rápidas</span>@foreach($quickReplies as $reply)<button type="button" class="seller-button secondary small" data-quick-reply="{{ strtr($reply->body, ['{comprador}' => $chat->buyer->name, '{producto}' => $chat->producto?->nombre_producto ?? 'este producto']) }}">{{ $reply->title }}</button>@endforeach<a class="seller-text-link" href="{{ route('vendedor.herramientas.index') }}#respuestas">{{ $subscription ? 'Administrar respuestas' : 'Conozca las herramientas de los planes' }}</a></div>@endif
         <form class="chat-compose" data-chat-form>
-            <label class="sr-only" for="chat-body">Escribe tu mensaje</label>
-            <textarea id="chat-body" name="body" rows="2" maxlength="5000" required placeholder="Pregunta por disponibilidad, entrega o detalles del producto"></textarea>
+            <label class="sr-only" for="chat-body">Escriba su mensaje</label>
+            <textarea id="chat-body" name="body" rows="2" maxlength="5000" required placeholder="Consulte la disponibilidad, entrega o detalles del producto"></textarea>
             <button class="seller-button" type="submit">Enviar<x-seller-icon name="send"/></button>
         </form>
-        <noscript>Activa JavaScript para enviar y recibir mensajes en este chat.</noscript>
+        <noscript>Active JavaScript para enviar y recibir mensajes en este chat.</noscript>
     </section>
     @if($sellerArea)
     <section class="commerce-card growth-negotiation"><div class="growth-section-heading"><div><span class="buyer-eyebrow">Organización privada del vendedor</span><h2>Estado de la negociación</h2><p class="seller-help">Disponible para todos los vendedores. Una venta declarada aquí no verifica un pago ni modifica un apartado.</p></div><span class="commerce-badge">{{ \App\Models\ProductChat::NEGOTIATION_STATES[$chat->negotiation_status ?? 'nuevo'] }}</span></div>

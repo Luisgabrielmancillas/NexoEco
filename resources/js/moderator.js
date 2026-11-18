@@ -1,6 +1,26 @@
 export function initializeModerator() {
     const sidebar = document.querySelector('[data-mod-sidebar]');
     if (!sidebar) return;
+    let updating = false;
+    const refreshCounts = async () => {
+        if (document.hidden || updating) return;
+        updating = true;
+        try {
+            const response = await fetch(sidebar.dataset.countersUrl, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } });
+            if (!response.ok) return;
+            const counts = await response.json();
+            document.querySelectorAll('[data-mod-counter]').forEach(badge => {
+                const count = Number(counts[badge.dataset.modCounter]) || 0;
+                badge.textContent = count;
+                badge.hidden = count === 0;
+            });
+            document.querySelector('.mod-alert-button')?.setAttribute('aria-label', `Reportes abiertos: ${Number(counts.reportes) || 0}`);
+        } catch { /* Retain the last server-confirmed counts while offline. */ }
+        finally { updating = false; }
+    };
+    setInterval(refreshCounts, 30000);
+    document.addEventListener('visibilitychange', refreshCounts);
+    window.addEventListener('focus', refreshCounts);
     const toggle = document.querySelector('[data-mod-menu]');
     const mobile = matchMedia('(max-width: 760px)');
     const sync = () => { sidebar.inert = mobile.matches && !document.body.classList.contains('has-mod-menu'); };

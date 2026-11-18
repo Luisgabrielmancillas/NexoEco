@@ -15,7 +15,7 @@ export function initializeLocalDiscovery() {
             if (checking) return;
             checking = true;
             check.disabled = true;
-            status.textContent = 'Comprobando tu ubicación actual…';
+            status.textContent = 'Comprobando su ubicación actual…';
             navigator.geolocation.getCurrentPosition(({ coords }) => {
                 detected = [coords.latitude, coords.longitude];
                 const far = locationHasDrifted(saved, detected, coords.accuracy, Number(awareness.dataset.driftKm));
@@ -23,22 +23,22 @@ export function initializeLocalDiscovery() {
                 update.hidden = !far;
                 keep.hidden = !far;
                 status.textContent = far
-                    ? `Estás a unos ${routeDistance(distanceKm(saved, detected) * 1000)} de tu ubicación guardada. ¿Quieres buscar tiendas desde donde estás ahora?`
-                    : coords.accuracy > 2000 ? 'La ubicación actual es poco precisa. Revisa tu punto en el mapa para confirmar dónde estás.'
-                        : 'Tu ubicación actual está cerca del punto guardado. Seguimos mostrando las tiendas de esa zona.';
+                    ? `Se encuentra a ${routeDistance(distanceKm(saved, detected) * 1000)} de su ubicación guardada. ¿Desea consultar las tiendas desde su ubicación actual?`
+                    : coords.accuracy > 2000 ? 'La ubicación actual es poco precisa. Revise su punto en el mapa para confirmar dónde estás.'
+                        : 'Su ubicación actual está cerca del punto guardado. Seguimos mostrando las tiendas de esa zona.';
                 checking = false;
                 check.disabled = false;
             }, (error) => {
                 checking = false;
                 check.disabled = false;
-                status.textContent = error.code === 1 ? 'No se concedió acceso a tu ubicación. Puedes cambiar el punto guardado desde el mapa.' : 'No pudimos comprobar tu ubicación actual. Puedes revisar el punto guardado desde el mapa.';
+                status.textContent = error.code === 1 ? 'No se concedió acceso a su ubicación. Puede cambiar el punto guardado desde el mapa.' : 'No pudimos comprobar su ubicación actual. Puede revisar el punto guardado desde el mapa.';
             }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
         };
         check.addEventListener('click', compareLocation);
         keep.addEventListener('click', () => {
             awareness.classList.remove('location-drifted');
             update.hidden = keep.hidden = true;
-            status.textContent = 'Seguimos usando tu ubicación guardada. Puedes cambiarla cuando quieras.';
+            status.textContent = 'Seguimos usando su ubicación guardada. Puede cambiarla cuando lo desee.';
         });
         update.addEventListener('click', () => {
             if (!detected) return;
@@ -49,7 +49,7 @@ export function initializeLocalDiscovery() {
             ['ciudad', 'estado', 'direccion', 'colonia', 'codigo_postal'].forEach(name => { form.querySelector(`[name="${name}"]`).value = ''; });
             form.dataset.locationPrefill = 'true';
             form.querySelector('[name="latitud"]').dispatchEvent(new Event('change'));
-            form.querySelector('[data-location-map-status]').textContent = 'Ubicación actual seleccionada. Completa la dirección y guarda para actualizar tus tiendas cercanas.';
+            form.querySelector('[data-location-map-status]').textContent = 'Ubicación actual seleccionada. Complete la dirección y guarda para actualizar sus tiendas cercanas.';
         });
         // Only compare automatically when permission was already granted; otherwise use the button.
         navigator.permissions?.query({ name: 'geolocation' }).then(permission => {
@@ -75,7 +75,7 @@ export function initializeLocalDiscovery() {
         const current = ++generation;
         dialog.querySelector('[data-route-title]').textContent = `Cómo llegar a ${button.dataset.storeName}`;
         dialog.querySelector('[data-route-google]').href = button.dataset.mapsUrl;
-        status.textContent = 'Calculando tu ruta por calles…';
+        status.textContent = 'Calculando su ruta por calles…';
         summary.hidden = stepsPanel.hidden = true;
         stepsPanel.open = false;
         steps.replaceChildren();
@@ -85,7 +85,7 @@ export function initializeLocalDiscovery() {
             const response = await fetch(button.dataset.routeUrl, { signal: controller.signal, credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } });
             const data = response.headers.get('content-type')?.includes('application/json') ? await response.json() : null;
             if (current !== generation) return;
-            if (!response.ok || !data?.geometry) throw new Error([401, 419].includes(response.status) ? 'Inicia sesión de nuevo para consultar la ruta.' : response.status === 403 ? 'Verifica tu correo para consultar la ruta.' : data?.message || 'No pudimos calcular la ruta. Puedes abrirla en Google Maps.');
+            if (!response.ok || !data?.geometry) throw new Error([401, 419].includes(response.status) ? 'Inicie sesión de nuevo para consultar la ruta.' : response.status === 403 ? 'Verifique su correo para consultar la ruta.' : data?.message || 'No pudimos calcular la ruta. Puede abrirla en Google Maps.');
             summary.textContent = `${routeDistance(data.distance)} por calles · ${Math.max(1, Math.round(data.duration / 60))} min estimados · En automóvil`;
             summary.hidden = false;
             data.steps.forEach(step => {
@@ -94,7 +94,7 @@ export function initializeLocalDiscovery() {
                 steps.append(item);
             });
             stepsPanel.hidden = data.steps.length === 0;
-            status.textContent = 'Ruta calculada. Puedes ver las indicaciones o continuar en Google Maps.';
+            status.textContent = 'Ruta calculada. Puede ver las indicaciones o continuar en Google Maps.';
             try {
                 const [{ default: L }] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
                 if (current !== generation || !dialog.open) return;
@@ -106,12 +106,12 @@ export function initializeLocalDiscovery() {
                     new ResizeObserver(() => map.invalidateSize()).observe(container);
                 }
                 const line = L.geoJSON(data.geometry, { style: { color: themeColor('primary'), weight: 5, opacity: .9 } }).addTo(layers);
-                L.circleMarker(data.origin, { radius: 8, color: themeColor('surface'), weight: 3, fillColor: themeColor('primary-800'), fillOpacity: 1 }).bindPopup(markerLabel('Tu ubicación guardada')).addTo(layers);
+                L.circleMarker(data.origin, { radius: 8, color: themeColor('surface'), weight: 3, fillColor: themeColor('primary-800'), fillOpacity: 1 }).bindPopup(markerLabel('Su ubicación guardada')).addTo(layers);
                 L.circleMarker(data.destination, { radius: 9, color: themeColor('surface'), weight: 3, fillColor: themeColor('primary'), fillOpacity: 1 }).bindPopup(markerLabel(button.dataset.storeName)).addTo(layers);
                 map.invalidateSize();
                 map.fitBounds(line.getBounds().extend(data.origin).extend(data.destination), { padding: [28, 28], maxZoom: 17 });
             } catch {
-                if (current === generation) status.textContent = 'Las indicaciones están disponibles, pero el mapa no pudo cargar. También puedes abrir la ruta en Google Maps.';
+                if (current === generation) status.textContent = 'Las indicaciones están disponibles, pero el mapa no pudo cargar. También puede abrir la ruta en Google Maps.';
             }
         } catch (error) {
             if (error.name !== 'AbortError' && current === generation) status.textContent = error.message;

@@ -24,18 +24,18 @@ export async function initializeLocationMap(form, { container, status, locate, r
     let selectPoint = point => {
         lat.value = Number(point.lat).toFixed(7);
         lng.value = Number(point.lng).toFixed(7);
-        status.textContent = 'Ubicación obtenida. Completa los detalles de tu dirección.';
+        status.textContent = 'Ubicación obtenida. Complete los detalles de su dirección.';
     };
     locate.addEventListener('click', () => {
-        if (!navigator.geolocation) { status.textContent = 'Este navegador no permite consultar tu ubicación. Selecciona el punto en el mapa.'; return; }
+        if (!navigator.geolocation) { status.textContent = 'Este navegador no permite consultar su ubicación. Seleccione el punto en el mapa.'; return; }
         locate.disabled = true;
-        status.textContent = 'Buscando tu ubicación…';
+        status.textContent = 'Buscando su ubicación…';
         navigator.geolocation.getCurrentPosition(({ coords }) => {
             selectPoint({ lat: coords.latitude, lng: coords.longitude }, true, true);
             locate.disabled = false;
         }, (error) => {
             locate.disabled = false;
-            status.textContent = error.code === 1 ? 'Permiso de ubicación denegado. Puedes seleccionar tu ubicación en el mapa o completar la dirección manualmente.' : 'No pudimos obtener tu ubicación. Selecciona el punto en el mapa o completa la dirección manualmente.';
+            status.textContent = error.code === 1 ? 'Permiso de ubicación denegado. Puede seleccionar su ubicación en el mapa o completar la dirección manualmente.' : 'No pudimos obtener su ubicación. Seleccione el punto en el mapa o complete la dirección manualmente.';
         }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
     });
     try {
@@ -52,7 +52,7 @@ export async function initializeLocationMap(form, { container, status, locate, r
             lat.value = Number(point.lat).toFixed(7);
             lng.value = Number(point.lng).toFixed(7);
             if (!marker) {
-                marker = L.marker(point, { icon, draggable: true, title: restricted ? 'Ubicación del negocio' : 'Tu ubicación' }).addTo(map);
+                marker = L.marker(point, { icon, draggable: true, title: restricted ? 'Ubicación del negocio' : 'Su ubicación' }).addTo(map);
                 marker.on('dragend', () => selectPoint(marker.getLatLng(), false, true));
             } else marker.setLatLng(point);
             if (center) map.setView(point, 16);
@@ -62,7 +62,7 @@ export async function initializeLocationMap(form, { container, status, locate, r
                 form.querySelector('[name="estado"]').value = 'Colima';
             }
             status.dataset.outside = String(restricted && inside === false);
-            status.textContent = restricted && inside === false ? 'Esta ubicación está fuera de Manzanillo. NexoEco apoya a los microemprendimientos de este municipio; elige un punto dentro de la zona marcada para crear tu tienda.' : restricted ? 'Ubicación seleccionada. El servidor verificará que tu negocio esté dentro de Manzanillo.' : inside ? 'Ubicación en Manzanillo seleccionada. Completa colonia, calle, número y código postal; puedes ajustar el marcador.' : 'Ubicación seleccionada. Completa ciudad, estado y los detalles de tu domicilio; puedes ajustar el marcador.';
+            status.textContent = restricted && inside === false ? 'Esta ubicación está fuera de Manzanillo. NexoEco apoya a los microemprendimientos de este municipio; elija un punto dentro de la zona marcada para crear su tienda.' : restricted ? 'Ubicación seleccionada. El servidor verificará que su negocio esté dentro de Manzanillo.' : inside ? 'Ubicación en Manzanillo seleccionada. Complete colonia, calle, número y código postal; puede ajustar el marcador.' : 'Ubicación seleccionada. Complete ciudad, estado y los detalles de su domicilio; puede ajustar el marcador.';
             container.dataset.selected = 'true';
         };
         if (valid()) selectPoint({ lat: Number(lat.value), lng: Number(lng.value) }, false, form.dataset.locationPrefill === 'true');
@@ -72,7 +72,7 @@ export async function initializeLocationMap(form, { container, status, locate, r
         new ResizeObserver(() => map.invalidateSize()).observe(container);
         container.dataset.ready = 'true';
     } catch {
-        status.textContent = 'El mapa no está disponible. Puedes usar tu ubicación actual o completar la dirección manualmente.';
+        status.textContent = 'El mapa no está disponible. Puede usar su ubicación actual o completar la dirección manualmente.';
         container.dataset.unavailable = 'true';
     }
 }

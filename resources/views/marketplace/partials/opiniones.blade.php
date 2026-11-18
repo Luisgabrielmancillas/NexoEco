@@ -14,7 +14,7 @@
     @forelse($displayOpiniones as $opinion)
         @php($ownReview = $canReview && $opinion->id_usuario === auth()->id())
         <article class="buyer-panel review-card {{ $ownReview ? 'review-card-own' : '' }}">
-            <div class="review-header"><div><strong>{{ $opinion->usuario->nombre_completo ?: $opinion->usuario->name }}</strong>@if($ownReview)<span class="review-owner-label">Tu opinión</span>@endif</div><span class="opinion-rating" aria-label="{{ $opinion->calificacion }} de 5 estrellas">{{ str_repeat('★', $opinion->calificacion) }}{{ str_repeat('☆', 5 - $opinion->calificacion) }} · {{ $opinion->calificacion }}/5</span></div>
+            <div class="review-header"><div><strong>{{ $opinion->usuario->nombre_completo ?: $opinion->usuario->name }}</strong>@if($ownReview)<span class="review-owner-label">Su opinión</span>@endif</div><span class="opinion-rating" aria-label="{{ $opinion->calificacion }} de 5 estrellas">{{ str_repeat('★', $opinion->calificacion) }}{{ str_repeat('☆', 5 - $opinion->calificacion) }} · {{ $opinion->calificacion }}/5</span></div>
             <p class="buyer-review-text">{{ $opinion->comentario }}</p>
             @include('marketplace.partials.review-reply')
             @if(auth()->check() && ($tipo === 'productos' ? $item->tienda->id_vendedor : $item->id_vendedor) === auth()->id())
@@ -38,14 +38,14 @@
             @endif
         </article>
     @empty
-        <div class="buyer-panel"><p>Comparte tu experiencia para ayudar a otros compradores.</p></div>
+        <div class="buyer-panel"><p>Comparta su experiencia para ayudar a otros compradores.</p></div>
     @endforelse
     @if($opiniones->hasPages())<div class="review-pagination">{{ $opiniones->links() }}</div>@endif
     @if($canReview)
         @unless($miOpinion)
-            <div class="buyer-panel"><h3>Escribe tu opinión</h3>@include('marketplace.partials.review-form', ['editing' => false])</div>
+            <div class="buyer-panel"><h3>Escriba su opinión</h3>@include('marketplace.partials.review-form', ['editing' => false])</div>
         @endunless
     @else
-        <div class="buyer-panel"><a class="buyer-text-link" href="{{ auth()->check() ? route('verification.notice') : route('login') }}">{{ auth()->check() ? 'Verifica tu correo' : 'Inicia sesión' }} para escribir una opinión</a></div>
+        <div class="buyer-panel"><a class="buyer-text-link" href="{{ auth()->check() ? route('verification.notice') : route('login') }}">{{ auth()->check() ? 'Verifique su correo' : 'Inicie sesión' }} para escribir una opinión</a></div>
     @endif
 </section>

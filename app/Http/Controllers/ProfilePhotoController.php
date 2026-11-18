@@ -15,8 +15,8 @@ class ProfilePhotoController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validateWithBag('profilePhoto', ['foto' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072', 'dimensions:min_width=64,min_height=64,max_width=6000,max_height=6000']], [
-            'foto.required' => 'Selecciona una foto de perfil.',
-            'foto.image' => 'Selecciona una imagen válida.',
+            'foto.required' => 'Seleccione una foto de perfil.',
+            'foto.image' => 'Seleccione una imagen válida.',
             'foto.mimes' => 'Usa una foto JPG, PNG o WebP.',
             'foto.max' => 'La foto debe pesar como máximo 3 MB.',
             'foto.dimensions' => 'La imagen debe medir entre 64 y 6000 píxeles por lado.',
@@ -25,7 +25,7 @@ class ProfilePhotoController extends Controller
         $previous = $user->profile_photo_path;
         $path = $request->file('foto')->store('perfiles/'.$user->id, 'local');
         if (! $path) {
-            throw ValidationException::withMessages(['foto' => 'No pudimos guardar tu foto. Inténtalo de nuevo.'])->errorBag('profilePhoto');
+            throw ValidationException::withMessages(['foto' => 'No pudimos guardar su foto. Inténtalo de nuevo.'])->errorBag('profilePhoto');
         }
         try {
             $user->profile_photo_path = $path;

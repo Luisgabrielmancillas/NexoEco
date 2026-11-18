@@ -707,7 +707,7 @@
     <div class="nav-actions">
         @if (Route::has('login'))
             @auth
-                <a href="{{ url('/dashboard') }}" class="btn btn-ink">Dashboard</a>
+                <a href="{{ url('/dashboard') }}" class="btn btn-ink">Panel de control</a>
             @else
                 <a href="{{ route('login') }}" class="btn btn-ghost">Iniciar sesión</a>
                 <a href="{{ route('register') }}" class="btn btn-accent">Registrarse <i class="fas fa-arrow-right" style="font-size:0.75rem"></i></a>
@@ -723,8 +723,8 @@
         <!-- COMPRADOR -->
         <div class="hero-buyer">
             <span class="hero-tag tag-buyer"><i class="fas fa-shopping-bag"></i> Para compradores</span>
-            <h1 class="hero-title">Descubre tiendas únicas de emprendedores reales</h1>
-            <p class="hero-sub">Explora productos de microemprendedores de tu comunidad. Apoya el comercio local y encuentra lo que buscas en un solo lugar.</p>
+            <h1 class="hero-title">Descubra tiendas únicas de emprendedores reales</h1>
+            <p class="hero-sub">Explore productos de microemprendedores de su comunidad. Apoya el comercio local y encuentra lo que buscas en un solo lugar.</p>
             <div class="hero-actions">
                 <a href="{{ route('register') }}" class="btn btn-blue btn-lg">
                     <i class="fas fa-search"></i> Explorar tiendas
@@ -788,8 +788,8 @@
         <!-- VENDEDOR -->
         <div class="hero-seller">
             <span class="hero-tag tag-seller"><i class="fas fa-store"></i> Para vendedores</span>
-            <h1 class="hero-title">Lanza tu tienda virtual y vende desde hoy</h1>
-            <p class="hero-sub">Crea tu microtienda, carga tus productos y conecta con compradores de tu comunidad. Sin conocimientos técnicos.</p>
+            <h1 class="hero-title">Lanza su tienda virtual y vende desde hoy</h1>
+            <p class="hero-sub">Crea su microtienda, carga sus productos y conecta con compradores de su comunidad. Sin conocimientos técnicos.</p>
             <div class="hero-actions">
                 <a href="{{ route('vendedor.register') }}" class="btn btn-accent btn-lg">
                     <i class="fas fa-store"></i> Crear mi tienda
@@ -797,10 +797,10 @@
                 <a href="#precios" class="btn btn-lg" style="border:1.5px solid var(--color-primary);color:var(--color-primary-text);background:transparent">Ver planes</a>
             </div>
 
-            <!-- Dashboard preview -->
+            <!-- Panel de control preview -->
             <div class="dash-preview">
                 <div class="dash-header">
-                    <span class="dash-title">Mi Tienda — Dashboard</span>
+                    <span class="dash-title">Mi Tienda — Panel de control</span>
                     <span class="dash-live"><span class="live-dot"></span>En vivo</span>
                 </div>
                 <div class="dash-stats">
@@ -843,7 +843,7 @@
     <div class="banner-track">
         <span class="banner-item">🛍️ Compra gratis <span class="banner-sep">·</span></span>
         <span class="banner-item">🏪 Comercios locales <span class="banner-sep">·</span></span>
-        <span class="banner-item">🚀 Crea tu tienda hoy <span class="banner-sep">·</span></span>
+        <span class="banner-item">🚀 Crea su tienda hoy <span class="banner-sep">·</span></span>
         <span class="banner-item">💳 Pagos seguros <span class="banner-sep">·</span></span>
         <span class="banner-item">📦 Entrega acordada por chat <span class="banner-sep">·</span></span>
         <span class="banner-item">🌎 Manzanillo <span class="banner-sep">·</span></span>
@@ -851,7 +851,7 @@
         <!-- duplicate for infinite loop -->
         <span class="banner-item">🛍️ Compra gratis <span class="banner-sep">·</span></span>
         <span class="banner-item">🏪 Comercios locales <span class="banner-sep">·</span></span>
-        <span class="banner-item">🚀 Crea tu tienda hoy <span class="banner-sep">·</span></span>
+        <span class="banner-item">🚀 Crea su tienda hoy <span class="banner-sep">·</span></span>
         <span class="banner-item">💳 Pagos seguros <span class="banner-sep">·</span></span>
         <span class="banner-item">📦 Entrega acordada por chat <span class="banner-sep">·</span></span>
         <span class="banner-item">🌎 Manzanillo <span class="banner-sep">·</span></span>
@@ -864,7 +864,7 @@
     <div class="container">
         <div class="section-label">Cómo funciona</div>
         <h2 class="section-title">Una plataforma, dos experiencias</h2>
-        <p class="section-sub">Ya seas emprendedor o comprador, NexoEco tiene el flujo ideal para ti. Simple, rápido y sin complicaciones.</p>
+        <p class="section-sub">Ya seas emprendedor o comprador, NexoEco tiene el flujo ideal para usted. Simple, rápido y sin complicaciones.</p>
 
         <div class="how-grid">
             <!-- Compradores -->
@@ -877,22 +877,22 @@
                     <div class="step">
                         <div class="step-num num-buyer">1</div>
                         <div class="step-text">
-                            <h4>Regístrate gratis</h4>
-                            <p>Crea tu cuenta de comprador en segundos, sin tarjeta de crédito ni costo alguno.</p>
+                            <h4>Regístrese gratis</h4>
+                            <p>Crea su cuenta de comprador en segundos, sin tarjeta de crédito ni costo alguno.</p>
                         </div>
                     </div>
                     <div class="step">
                         <div class="step-num num-buyer">2</div>
                         <div class="step-text">
-                            <h4>Explora tiendas y productos</h4>
-                            <p>Explora comercios locales, busca por nombre o categoría y consulta tiendas cercanas al guardar tu ubicación.</p>
+                            <h4>Explore tiendas y productos</h4>
+                            <p>Explore comercios locales, busca por nombre o categoría y consulta tiendas cercanas al guardar su ubicación.</p>
                         </div>
                     </div>
                     <div class="step">
                         <div class="step-num num-buyer">3</div>
                         <div class="step-text">
-                            <h4>Habla con el vendedor</h4>
-                            <p>Consulta disponibilidad y acuerda la entrega por chat. Si el vendedor ofrece apartados, revisa sus condiciones antes de pagar el anticipo con Mercado Pago.</p>
+                            <h4>Hable con el vendedor</h4>
+                            <p>Consulte disponibilidad y acuerda la entrega por chat. Si el vendedor ofrece apartados, revisa sus condiciones antes de pagar el anticipo con Mercado Pago.</p>
                         </div>
                     </div>
                 </div>
@@ -902,28 +902,28 @@
             <div>
                 <div class="how-col-title">
                     <div class="how-col-icon icon-seller"><i class="fas fa-store-alt"></i></div>
-                    Para vendedores — elige tu plan
+                    Para vendedores — elija su plan
                 </div>
                 <div class="steps">
                     <div class="step">
                         <div class="step-num num-seller">1</div>
                         <div class="step-text">
-                            <h4>Crea tu tienda virtual</h4>
-                            <p>Envía tu solicitud y documentos. Cuando se aprueben, configura tu tienda y publica tus productos.</p>
+                            <h4>Crea su tienda virtual</h4>
+                            <p>Envíe su solicitud y documentos. Cuando se aprueben, configura su tienda y publica sus productos.</p>
                         </div>
                     </div>
                     <div class="step">
                         <div class="step-num num-seller">2</div>
                         <div class="step-text">
                             <h4>Gestiona productos y conversaciones</h4>
-                            <p>Edita tu catálogo, responde mensajes y consulta tus apartados recibidos desde el panel de vendedor.</p>
+                            <p>Edite su catálogo, responde mensajes y consulta sus apartados recibidos desde el panel de vendedor.</p>
                         </div>
                     </div>
                     <div class="step">
                         <div class="step-num num-seller">3</div>
                         <div class="step-text">
-                            <h4>Cobra y haz crecer tu negocio</h4>
-                            <p>Conecta Mercado Pago para recibir anticipos. Los planes Impulso y Pro incorporan herramientas de promoción y estadísticas.</p>
+                            <h4>Cobra y haga crecer su negocio</h4>
+                            <p>Conecte Mercado Pago para recibir anticipos. Los planes Impulso y Pro incorporan herramientas de promoción y estadísticas.</p>
                         </div>
                     </div>
                 </div>
@@ -936,7 +936,7 @@
 <section id="caracteristicas">
     <div class="container">
         <div class="section-label">Características</div>
-        <h2 class="section-title">Todo lo que necesitas en un solo lugar</h2>
+        <h2 class="section-title">Todo lo que necesita en un solo lugar</h2>
         <p class="section-sub">Funcionalidades diseñadas tanto para quien compra como para quien vende.</p>
 
         <div class="feat-grid">
@@ -944,37 +944,37 @@
                 <span class="feat-tag ft-buyer">Para compradores</span>
                 <div class="feat-icon feat-icon-blue"><i class="fas fa-search"></i></div>
                 <h3>Búsqueda inteligente</h3>
-                <p>Busca productos y tiendas por nombre o categoría y descubre negocios cercanos al guardar tu ubicación.</p>
+                <p>Busque productos y tiendas por nombre o categoría y descubre negocios cercanos al guardar su ubicación.</p>
             </div>
             <div class="feat-card">
                 <span class="feat-tag ft-seller">Para vendedores</span>
                 <div class="feat-icon feat-icon-primary"><i class="fas fa-cube"></i></div>
                 <h3>Gestión de productos</h3>
-                <p>Publica fotos, descripciones y precios. Organiza tus productos por categoría y actualízalos desde tu panel.</p>
+                <p>Publica fotos, descripciones y precios. Organiza sus productos por categoría y actualízalos desde su panel.</p>
             </div>
             <div class="feat-card">
                 <span class="feat-tag ft-all">Para todos</span>
                 <div class="feat-icon feat-icon-green"><i class="fas fa-shield-alt"></i></div>
                 <h3>Pagos seguros</h3>
-                <p>Los apartados habilitados se pagan en Mercado Pago. Consulta el importe, las condiciones y el estado confirmado de cada anticipo.</p>
+                <p>Los apartados habilitados se pagan en Mercado Pago. Consulte el importe, las condiciones y el estado confirmado de cada anticipo.</p>
             </div>
             <div class="feat-card">
                 <span class="feat-tag ft-seller">Para vendedores</span>
                 <div class="feat-icon feat-icon-primary"><i class="fas fa-chart-line"></i></div>
                 <h3>Reportes en tiempo real</h3>
-                <p>Consulta las métricas incluidas en tu plan. Los reportes distinguen los anticipos verificados de las ventas declaradas por el vendedor.</p>
+                <p>Consulte las métricas incluidas en su plan. Los reportes distinguen los anticipos verificados de las ventas declaradas por el vendedor.</p>
             </div>
             <div class="feat-card">
                 <span class="feat-tag ft-buyer">Para compradores</span>
                 <div class="feat-icon feat-icon-blue"><i class="fas fa-truck"></i></div>
                 <h3>Seguimiento de apartados</h3>
-                <p>Consulta el estado de tu anticipo y acuerda con el vendedor la disponibilidad y entrega por chat.</p>
+                <p>Consulte el estado de su anticipo y acuerda con el vendedor la disponibilidad y entrega por chat.</p>
             </div>
             <div class="feat-card">
                 <span class="feat-tag ft-seller">Para vendedores</span>
                 <div class="feat-icon feat-icon-primary"><i class="fas fa-mobile-alt"></i></div>
                 <h3>Gestión desde el celular</h3>
-                <p>Administra tu tienda y responde conversaciones desde el celular. Las estadísticas disponibles dependen de tu plan.</p>
+                <p>Administra su tienda y responde conversaciones desde el celular. Las estadísticas disponibles dependen de su plan.</p>
             </div>
         </div>
     </div>
@@ -1067,7 +1067,7 @@
         <div class="pricing-grid">
             @foreach(config('subscriptions.plans') as $planKey => $plan)
             <div class="price-card {{ $planKey === 'impulso' ? 'popular' : '' }}">
-                @if($planKey === 'impulso')<div class="popular-badge">Impulsa tu negocio</div>@endif
+                @if($planKey === 'impulso')<div class="popular-badge">Impulsa su negocio</div>@endif
                 <div class="price-name">{{ $plan['name'] }}</div>
                 <div class="price-desc">{{ $plan['description'] }}</div>
                 <div class="price-val">${{ number_format($plan['price'], 0) }} <span>MXN/mes</span></div>
@@ -1084,8 +1084,8 @@
 <!-- CTA -->
 <section class="cta-section">
     <div class="section-label" style="color:var(--color-on-primary)">Únete hoy</div>
-    <h2 class="section-title">¿Para qué lado del mostrador estás tú?</h2>
-    <p class="section-sub">Sea cual sea tu rol, NexoEco tiene un lugar para ti. Únete a la comunidad de microemprendedores y compradores de Latinoamérica.</p>
+    <h2 class="section-title">¿Para qué lado del mostrador se encuentra usted?</h2>
+    <p class="section-sub">Sea cual sea su rol, NexoEco tiene un lugar para usted. Únete a la comunidad de microemprendedores y compradores de Latinoamérica.</p>
 
     <div class="cta-duo">
         <div class="cta-card">

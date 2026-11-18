@@ -33,13 +33,13 @@ class AdminSupportController extends Controller
     public function reply(Request $request, SolicitudSoporte $solicitud)
     {
         $data = $request->validate(['mensaje' => ['required', 'string', 'min:5', 'max:4000'], 'estado' => ['required', 'in:en_proceso,cerrada']], [
-            'mensaje.required' => 'Escribe una respuesta para el usuario.', 'mensaje.min' => 'La respuesta debe contener al menos 5 caracteres.', 'mensaje.max' => 'La respuesta debe contener como máximo 4000 caracteres.',
+            'mensaje.required' => 'Escriba una respuesta para el usuario.', 'mensaje.min' => 'La respuesta debe contener al menos 5 caracteres.', 'mensaje.max' => 'La respuesta debe contener como máximo 4000 caracteres.',
         ]);
         DB::transaction(function () use ($request, $solicitud, $data) {
             $ticket = SolicitudSoporte::lockForUpdate()->findOrFail($solicitud->id);
             $ticket->respuestas()->create(['id_usuario' => $request->user()->id, 'es_administrador' => true, 'mensaje' => $data['mensaje']]);
             $ticket->update(['estado' => $data['estado']]);
-            $ticket->usuario->notify(new BuyerActivityNotification('Respuesta a tu consulta #'.$ticket->id, Str::limit($data['mensaje'], 220), route('comprador.soporte.show', $ticket)));
+            $ticket->usuario->notify(new BuyerActivityNotification('Respuesta a su consulta #'.$ticket->id, Str::limit($data['mensaje'], 220), route('comprador.soporte.show', $ticket)));
         });
 
         $request->attributes->set('staff_activity', ['accion' => 'Respondió una consulta', 'descripcion' => 'Respondió la consulta #'.$solicitud->id.' y la marcó '.($data['estado'] === 'cerrada' ? 'como resuelta.' : 'en proceso.'), 'tipo_objeto' => 'solicitud_soporte', 'id_objeto' => $solicitud->id]);

@@ -30,7 +30,7 @@ function commerceReservation($test, array $overrides = []): Apartado
 {
     return Apartado::create(array_replace([
         'id_producto' => $test->product->getKey(), 'buyer_id' => $test->buyer->id, 'seller_id' => $test->seller->id,
-        'producto_nombre' => 'Taza artesanal', 'monto' => '50.00', 'moneda' => 'MXN', 'merchant_id' => '123456', 'condiciones' => 'Recoger en siete días.',
+        'provider' => 'mercadopago', 'producto_nombre' => 'Taza artesanal', 'monto' => '50.00', 'moneda' => 'MXN', 'merchant_id' => '123456', 'condiciones' => 'Recoger en siete días.',
         'mp_preference_id' => 'PREFERENCE-TEST', 'approval_url' => 'https://sandbox.mercadopago.com.mx/checkout/v1/redirect?pref_id=PREFERENCE-TEST', 'live_mode' => false,
     ], $overrides));
 }
@@ -125,47 +125,40 @@ test('seller navigation starts with summary then products and messages', functio
         ->assertDontSee('Mensajes de mi tienda</a>', false);
 });
 
-test('product design keeps chat available and only shows enabled Mercado Pago apartados', function () {
-    $this->actingAs($this->buyer)->get(route('productos.show', $this->product))->assertOk()->assertSee('Chatear con el vendedor')->assertSee('Apartar con Mercado Pago')->assertSee('Acerca de este producto')->assertSee('Anticipo para apartar')->assertDontSee('PayPal');
+test('product design keeps chat available and only shows enabled free apartados', function () {
+    $this->actingAs($this->buyer)->get(route('productos.show', $this->product))->assertOk()->assertSee('Chatear con el vendedor')->assertSee('Apartar sin cobro')->assertSee('Acerca de este producto')->assertSee('Apartado gratuito')->assertDontSee('PayPal');
     $this->product->update(['apartados_activos' => false]);
     $this->get(route('productos.show', $this->product))->assertSee('Chatear con el vendedor')->assertDontSee('Apartar con Mercado Pago')->assertDontSee('Anticipo para apartar');
     $this->post(route('apartados.store', $this->product), ['acepto_condiciones' => 1])->assertNotFound();
     Http::assertNothingSent();
 });
 
-test('seller needs a connected account and valid terms to enable reservations', function () {
-    $data = ['nombre_producto' => 'Taza artesanal', 'descripcion' => 'Cerámica', 'precio' => 200, 'id_categoria' => $this->product->id_categoria, 'apartados_activos' => 1];
-    $this->actingAs($this->seller)->put(route('vendedor.productos.update', $this->product), $data)->assertSessionHasErrors(['apartado_monto', 'apartado_condiciones']);
-    $data += ['apartado_monto' => 200, 'apartado_condiciones' => 'Recoger en siete días.'];
-    $this->put(route('vendedor.productos.update', $this->product), $data)->assertSessionHasErrors('apartado_monto');
-    $data['apartado_monto'] = 50;
-    $this->put(route('vendedor.productos.update', $this->product), $data)->assertSessionHasNoErrors();
+test('seller enables free reservations with valid terms without a connected account', function () {
     $this->account->delete();
-    $this->put(route('vendedor.productos.update', $this->product), $data)->assertSessionHasErrors('apartados_activos');
+    $data = ['nombre_producto' => 'Taza artesanal', 'descripcion' => 'Cerámica', 'precio' => 200, 'id_categoria' => $this->product->id_categoria, 'apartados_activos' => 1];
+    $this->actingAs($this->seller)->put(route('vendedor.productos.update', $this->product), $data)->assertSessionHasErrors('apartado_condiciones');
+    $data += ['apartado_condiciones' => 'Recoger en siete días.'];
+    $this->put(route('vendedor.productos.update', $this->product), $data)->assertSessionHasNoErrors();
+    expect((float) $this->product->fresh()->apartado_monto)->toBe(0.0);
     $data['apartados_activos'] = 0;
     $this->put(route('vendedor.productos.update', $this->product), $data)->assertSessionHasNoErrors();
     expect($this->product->fresh()->apartados_activos)->toBeFalse();
 });
 
-test('checkout uses seller credentials and server price and reuses its preference on retries', function () {
-    Http::fake([
-        '*/checkout/preferences' => Http::response(['id' => 'PREFERENCE-TEST', 'collector_id' => 123456, 'sandbox_init_point' => 'https://sandbox.mercadopago.com.mx/checkout/v1/redirect?pref_id=PREFERENCE-TEST']),
-        '*/v1/payments/search*' => Http::response(['results' => []]),
-    ]);
+test('free reservations ignore injected prices and do not call payment providers on retries', function () {
     $data = ['acepto_condiciones' => 1, 'monto' => 1, 'merchant_id' => 'injected'];
-    $this->actingAs($this->buyer)->post(route('apartados.store', $this->product), $data)->assertRedirect('https://sandbox.mercadopago.com.mx/checkout/v1/redirect?pref_id=PREFERENCE-TEST');
-    $this->post(route('apartados.store', $this->product), $data)->assertRedirect('https://sandbox.mercadopago.com.mx/checkout/v1/redirect?pref_id=PREFERENCE-TEST');
-    expect(Apartado::count())->toBe(1)->and(Apartado::first()->provider)->toBe('mercadopago');
-    Http::assertSent(fn ($r) => str_ends_with($r->url(), '/checkout/preferences') && $r->hasHeader('Authorization', 'Bearer seller-access-token') && (float) $r['items'][0]['unit_price'] === 50.0 && $r['marketplace_fee'] === 0);
-    Http::assertSentCount(2);
+    $this->actingAs($this->buyer)->post(route('apartados.store', $this->product), $data)->assertRedirect(route('apartados.index'));
+    $this->post(route('apartados.store', $this->product), $data)->assertRedirect(route('apartados.index'));
+    expect(Apartado::count())->toBe(1)->and(Apartado::first()->provider)->toBe('directo')->and((float) Apartado::first()->monto)->toBe(0.0);
+    Http::assertNothingSent();
 });
 
-test('checkout requires consent account connection and a different buyer', function () {
+test('free reservations require consent and a different buyer without account connection', function () {
     $this->actingAs($this->buyer)->post(route('apartados.store', $this->product))->assertSessionHasErrors('acepto_condiciones');
     $this->actingAs($this->seller)->post(route('apartados.store', $this->product), ['acepto_condiciones' => 1])->assertForbidden();
     config(['mercadopago.client_secret' => null]);
-    $this->actingAs($this->buyer)->post(route('apartados.store', $this->product), ['acepto_condiciones' => 1])->assertStatus(503);
-    $this->get(route('productos.show', $this->product))->assertSee('Chatear con el vendedor')->assertDontSee('Apartar con Mercado Pago');
+    $this->actingAs($this->buyer)->post(route('apartados.store', $this->product), ['acepto_condiciones' => 1])->assertRedirect(route('apartados.index'));
+    $this->get(route('productos.show', $this->product))->assertSee('Chatear con el vendedor')->assertSee('Apartar sin cobro')->assertDontSee('Apartar con Mercado Pago');
     Http::assertNothingSent();
 });
 
@@ -247,7 +240,7 @@ test('previous accepted terms are preserved and network failures leave a retryab
     Http::assertNothingSent();
     $apartado->delete();
     Http::fake(['*/checkout/preferences' => Http::response([], 503)]);
-    $this->post(route('apartados.store', $this->product), ['acepto_condiciones' => 1])->assertSessionHasErrors('mercadopago');
+    $this->post(route('apartados.store', $this->product), ['acepto_condiciones' => 1])->assertRedirect(route('apartados.index'));
     expect(Apartado::first()->estado)->toBe('pendiente')->and(Apartado::first()->mp_preference_id)->toBeNull();
 });
 
@@ -259,13 +252,9 @@ test('staff cannot access either marketplace commerce area', function () {
     Http::assertNothingSent();
 });
 
-test('refreshed credentials persist even if creating the checkout fails', function () {
+test('free reservations do not refresh credentials even when a connected account has expired', function () {
     $this->account->update(['expires_at' => now()->subMinute()]);
-    Http::fake([
-        '*/oauth/token' => Http::response(['user_id' => 123456, 'access_token' => 'renewed-access', 'refresh_token' => 'renewed-refresh', 'expires_in' => 3600, 'live_mode' => false]),
-        '*/checkout/preferences' => Http::response([], 503),
-    ]);
-    $this->actingAs($this->buyer)->post(route('apartados.store', $this->product), ['acepto_condiciones' => 1])->assertSessionHasErrors('mercadopago');
-    expect($this->account->fresh()->refresh_token)->toBe('renewed-refresh');
-    Http::assertSent(fn ($r) => str_ends_with($r->url(), '/checkout/preferences') && $r->hasHeader('Authorization', 'Bearer renewed-access'));
+    $this->actingAs($this->buyer)->post(route('apartados.store', $this->product), ['acepto_condiciones' => 1])->assertRedirect(route('apartados.index'));
+    expect($this->account->fresh()->refresh_token)->toBe('seller-refresh-token');
+    Http::assertNothingSent();
 });

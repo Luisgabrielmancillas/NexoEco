@@ -36,7 +36,7 @@ class AdminUserRequest extends FormRequest
 
     public function messages(): array
     {
-        return [...RegistrationPassword::messages(), 'name.required' => 'Escribe el nombre completo.', 'name.max' => 'El nombre debe contener como máximo 150 caracteres.', 'email.required' => 'Escribe el correo electrónico.', 'email.email' => 'Escribe un correo electrónico válido.', 'email.unique' => 'Este correo ya está registrado.', 'rol.in' => 'Puedes crear compradores, moderadores o administradores. Los vendedores requieren documentos.', 'rol.required' => 'Selecciona el rol.', 'password.required' => 'Asigna una contraseña.'];
+        return [...RegistrationPassword::messages(), 'name.required' => 'Escriba el nombre completo.', 'name.max' => 'El nombre debe contener como máximo 150 caracteres.', 'email.required' => 'Escriba el correo electrónico.', 'email.email' => 'Escriba un correo electrónico válido.', 'email.unique' => 'Este correo ya está registrado.', 'rol.in' => 'Puede crear compradores, moderadores o administradores. Los vendedores requieren documentos.', 'rol.required' => 'Seleccione el rol.', 'password.required' => 'Asigna una contraseña.'];
     }
 
     public function after(): array

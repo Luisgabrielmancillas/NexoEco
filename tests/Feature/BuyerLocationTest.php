@@ -20,7 +20,7 @@ test('buyer location persists on the current account and stays private to that a
     unset($data['id_usuario']);
     expect($this->buyer->fresh()->ubicacion_comprador)->toBe($data)->and($this->other->fresh()->ubicacion_comprador)->toBeNull();
     $this->get(route('comprador.dashboard'))->assertOk()->assertSee('Centro, Manzanillo');
-    $this->actingAs($this->other)->get(route('comprador.dashboard'))->assertOk()->assertDontSee('Centro, Manzanillo')->assertSee('Agrega tu ubicación');
+    $this->actingAs($this->other)->get(route('comprador.dashboard'))->assertOk()->assertDontSee('Centro, Manzanillo')->assertSee('Agregue su ubicación');
     $this->actingAs($this->buyer)->postJson(route('marketplace.ubicacion.update'), ['ciudad' => 'Colima', 'estado' => 'Colima'])->assertOk()->assertJson(['label' => 'Colima']);
     expect($this->buyer->fresh()->ubicacion_comprador)->toBe(['ciudad' => 'Colima', 'estado' => 'Colima']);
 });
@@ -29,7 +29,7 @@ test('guests can save a visit location without changing a user account', functio
     $this->post(route('marketplace.ubicacion.update'), ['ciudad' => 'Manzanillo', 'estado' => 'Colima'])->assertRedirect(route('marketplace.index'))->assertSessionHas('buyer_location', ['ciudad' => 'Manzanillo', 'estado' => 'Colima']);
     $this->get(route('marketplace.index'))->assertOk()->assertSee('Manzanillo');
     expect($this->buyer->fresh()->ubicacion_comprador)->toBeNull();
-    $this->actingAs($this->buyer)->get(route('comprador.dashboard'))->assertSee('Agrega tu ubicación');
+    $this->actingAs($this->buyer)->get(route('comprador.dashboard'))->assertSee('Agregue su ubicación');
 });
 
 test('map coordinates are saved privately and must be a complete valid pair', function () {

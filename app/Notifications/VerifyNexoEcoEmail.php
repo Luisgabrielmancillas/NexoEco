@@ -21,7 +21,7 @@ class VerifyNexoEcoEmail extends Notification
 
         return (new MailMessage)
             ->from(config('mail.from.address'), 'NexoEco')
-            ->subject($seller ? 'Verifica tu correo para vender en NexoEco' : 'Bienvenido a NexoEco · Verifica tu correo')
+            ->subject($seller ? 'Verifique su correo para vender en NexoEco' : 'Bienvenido a NexoEco · Verifique su correo')
             ->view('emails.verify-email', [
                 'name' => $notifiable->nombre_completo ?: $notifiable->name,
                 'seller' => $seller,

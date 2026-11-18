@@ -47,7 +47,7 @@ test('document correction recognizes the signed in account and opens documents',
     $user->solicitudVendedor()->create(['estado' => SolicitudVendedor::ESTADO_REQUIERE_CORRECCION, 'rfc' => 'ORIGINAL', 'motivo_revision' => 'El documento no es legible']);
     $this->actingAs($user)->get(route('vendedor.register'))->assertOk()
         ->assertSee('Sesión iniciada como')->assertSee('El documento no es legible')
-        ->assertSee('data-initial-step="2"', false)->assertDontSee('Inicia sesión');
+        ->assertSee('data-initial-step="2"', false)->assertDontSee('Inicie sesión');
 });
 
 function sellerDocumentData(): array
@@ -156,12 +156,12 @@ test('seller registration saves the account and private documents before email v
             ->and($document->hash_sha256)->toHaveLength(64);
     }
     $this->get(route('vendedor.register'))->assertOk()
-        ->assertSee('Paso 04')->assertSee('Verifica tu correo electrónico')->assertSee('Tu información ya está guardada');
+        ->assertSee('Paso 04')->assertSee('Verifique su correo electrónico')->assertSee('Su información ya está guardada');
     $this->get(route('verification.notice'))->assertRedirect(route('vendedor.register'));
     Notification::assertSentTo($user, VerifyNexoEcoEmail::class);
     $code = Notification::sent($user, VerifyNexoEcoEmail::class)->last()->code;
     $this->post(route('verification.verify'), ['codigo' => $code])->assertRedirect(route('comprador.dashboard'));
-    $this->get(route('comprador.dashboard'))->assertOk()->assertSee('Tu cuenta de vendedor está en revisión');
+    $this->get(route('comprador.dashboard'))->assertOk()->assertSee('Su cuenta de vendedor está en revisión');
     expect($user->fresh()->hasVerifiedEmail())->toBeTrue()->and($user->tieneTipo('vendedor'))->toBeFalse();
 });
 
@@ -207,7 +207,7 @@ test('email verification sends pending sellers to the buyer dashboard without ac
     $code = verificationCodeFor($user);
     $this->actingAs($user)->post(route('verification.verify'), ['codigo' => $code])->assertRedirect(route('comprador.dashboard'));
     expect($user->fresh()->hasVerifiedEmail())->toBeTrue()->and($user->tieneTipo('vendedor'))->toBeFalse();
-    $this->get(route('comprador.dashboard'))->assertOk()->assertSee('Tu cuenta de vendedor está en revisión');
+    $this->get(route('comprador.dashboard'))->assertOk()->assertSee('Su cuenta de vendedor está en revisión');
     $this->get(route('vendedor.dashboard'))->assertForbidden();
 });
 
@@ -251,8 +251,8 @@ test('the verification email shows four digits with Spanish branding and no veri
     $user->solicitudVendedor()->create(['estado' => SolicitudVendedor::ESTADO_EN_REVISION]);
     $message = (new VerifyNexoEcoEmail('0123'))->toMail($user);
     $html = $message->render();
-    expect($message->subject)->toBe('Verifica tu correo para vender en NexoEco')
-        ->and((string) $html)->toContain('0123', \App\Support\DesignTokens::color('primary'), \App\Support\DesignTokens::color('background'), 'María López', 'Tu cuenta de vendedor está en revisión')
+    expect($message->subject)->toBe('Verifique su correo para vender en NexoEco')
+        ->and((string) $html)->toContain('0123', \App\Support\DesignTokens::color('primary'), \App\Support\DesignTokens::color('background'), 'María López', 'Su cuenta de vendedor está en revisión')
         ->and((string) $html)->not->toContain('signature=', 'Verificar mi correo');
 });
 
@@ -308,7 +308,7 @@ test('seller registration remains saved when sending the verification email fail
         ->assertRedirect(route('vendedor.register'))->assertSessionHas('status', 'verification-send-failed');
     $this->assertDatabaseCount('users', 1);
     $this->assertDatabaseCount('documentos_vendedor', 3);
-    $this->get(route('vendedor.register'))->assertOk()->assertSee('Tu información está guardada');
+    $this->get(route('vendedor.register'))->assertOk()->assertSee('Su información está guardada');
 });
 
 test('buyers can retry email verification when sending the email fails', function () {
@@ -329,7 +329,7 @@ test('buyer registration verifies a code and goes directly to the buyer dashboar
     $this->post(route('verification.verify'), ['codigo' => $code])->assertRedirect(route('comprador.dashboard'));
     Event::assertDispatched(Verified::class);
     expect($user->fresh()->hasVerifiedEmail())->toBeTrue();
-    $this->get(route('comprador.dashboard'))->assertOk()->assertDontSee('Tu cuenta de vendedor está en revisión');
+    $this->get(route('comprador.dashboard'))->assertOk()->assertDontSee('Su cuenta de vendedor está en revisión');
 });
 
 test('resending a code invalidates the previous one', function () {
@@ -368,8 +368,8 @@ test('verified pending sellers log in to the buyer dashboard and retain the revi
     $user = sellerTestUser(true);
     $user->solicitudVendedor()->create(['estado' => SolicitudVendedor::ESTADO_EN_REVISION]);
     $this->post(route('login'), ['email' => $user->email, 'password' => 'contraseña-segura'])->assertRedirect(route('comprador.dashboard'));
-    $this->get(route('comprador.dashboard'))->assertOk()->assertSee('Tu cuenta de vendedor está en revisión');
-    $this->get(route('comprador.dashboard'))->assertOk()->assertSee('Tu cuenta de vendedor está en revisión');
+    $this->get(route('comprador.dashboard'))->assertOk()->assertSee('Su cuenta de vendedor está en revisión');
+    $this->get(route('comprador.dashboard'))->assertOk()->assertSee('Su cuenta de vendedor está en revisión');
     expect($user->tieneTipo('comprador'))->toBeTrue()->and($user->tieneTipo('vendedor'))->toBeFalse();
 });
 

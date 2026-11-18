@@ -36,7 +36,7 @@ class SellerRegistrationController extends Controller
         } catch (Throwable $exception) {
             report($exception);
             throw ValidationException::withMessages([
-                'documentos' => 'No fue posible completar el registro. Intenta nuevamente.',
+                'documentos' => 'No fue posible completar el registro. Intente nuevamente.',
             ]);
         }
 

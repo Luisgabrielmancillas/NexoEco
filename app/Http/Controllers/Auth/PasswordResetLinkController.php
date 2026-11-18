@@ -27,7 +27,7 @@ class PasswordResetLinkController extends Controller
     {
         $request->validate([
             'email' => ['required', 'email'],
-        ], ['email.required' => 'Escribe el correo de tu cuenta.', 'email.email' => 'Escribe un correo electrónico válido.']);
+        ], ['email.required' => 'Escriba el correo de su cuenta.', 'email.email' => 'Escriba un correo electrónico válido.']);
 
         // We will send the password reset link to this user. Once we have attempted
         // to send the link, we will examine the response then see the message we

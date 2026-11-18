@@ -39,7 +39,7 @@ class SellerToolsController extends Controller
             User::whereKey($request->user()->id)->lockForUpdate()->firstOrFail();
             $subscription = $benefits->require($request->user());
             if (! $reply && $benefits->reached($subscription, 'quick_reply', SellerQuickReply::where('user_id', $request->user()->id)->count())) {
-                throw ValidationException::withMessages(['respuestas' => 'Impulso permite hasta 5 respuestas rápidas. Elimina una o elige Pro para guardar más.']);
+                throw ValidationException::withMessages(['respuestas' => 'Impulso permite hasta 5 respuestas rápidas. Elimine una o elija Pro para guardar más.']);
             }
             if ($reply) {
                 $reply->update($data);
@@ -48,7 +48,7 @@ class SellerToolsController extends Controller
             }
         });
 
-        return back()->with('success', 'Respuesta rápida guardada. Puedes insertarla en el chat y editarla antes de enviar.');
+        return back()->with('success', 'Respuesta rápida guardada. Puede insertarla en el chat y editarla antes de enviar.');
     }
 
     public function deleteReply(Request $request, SellerQuickReply $reply)
@@ -61,21 +61,37 @@ class SellerToolsController extends Controller
 
     public function automation(Request $request, SellerBenefits $benefits)
     {
-        $data = $request->validate([
-            'kind' => ['required', Rule::in(['welcome', 'away'])], 'body' => ['required', 'string', 'max:2000'], 'enabled' => ['required', 'boolean'],
-            'hours.days' => ['required_if:kind,away', 'array', 'min:1', 'max:7'], 'hours.days.*' => ['integer', 'between:1,7', 'distinct'],
-            'hours.start' => ['required_if:kind,away', 'date_format:H:i'], 'hours.end' => ['required_if:kind,away', 'date_format:H:i', 'different:hours.start'],
-        ]);
+        $rules = [
+            'kind' => ['required', Rule::in(['welcome', 'away'])],
+            'body' => ['required', 'string', 'max:2000'], 'enabled' => ['required', 'boolean'],
+            'hours.days' => ['required_if:kind,away', 'array', 'min:1', 'max:7'],
+            'hours.days.*' => ['integer', 'between:1,7', 'distinct'],
+            'hours.start' => ['exclude_unless:kind,away', 'required_without:hours.schedule', 'date_format:H:i'],
+            'hours.end' => ['exclude_unless:kind,away', 'required_without:hours.schedule', 'date_format:H:i', 'different:hours.start'],
+            'hours.schedule' => ['sometimes', 'array:1,2,3,4,5,6,7'],
+        ];
+        foreach (range(1, 7) as $day) {
+            $rules["hours.schedule.$day.start"] = ['required_with:hours.schedule', 'date_format:H:i'];
+            $rules["hours.schedule.$day.end"] = ['required_with:hours.schedule', 'date_format:H:i', "different:hours.schedule.$day.start"];
+        }
+        $data = $request->validate($rules);
         $benefits->require($request->user(), $data['kind'] === 'away');
-        SellerAutomation::updateOrCreate(['user_id' => $request->user()->id, 'kind' => $data['kind']], ['body' => $data['body'], 'enabled' => $data['enabled'], 'hours' => $data['kind'] === 'away' ? $data['hours'] : null]);
+        DB::transaction(function () use ($request, $data) {
+            User::whereKey($request->user()->id)->lockForUpdate()->firstOrFail();
+            $existing = SellerAutomation::where('user_id', $request->user()->id)->where('kind', $data['kind'])->lockForUpdate()->first();
+            if ($existing?->moderation_blocked) {
+                throw ValidationException::withMessages(['body' => 'Este mensaje fue desactivado por moderación. Solicite su revisión al equipo de soporte.']);
+            }
+            SellerAutomation::updateOrCreate(['user_id' => $request->user()->id, 'kind' => $data['kind']], ['body' => $data['body'], 'enabled' => $data['enabled'], 'hours' => $data['kind'] === 'away' ? $data['hours'] : null]);
+        });
 
-        return back()->with('success', 'Mensaje automático actualizado. Solo se enviará mientras tu plan esté activo.');
+        return back()->with('success', 'Mensaje automático actualizado. Solo se enviará mientras su plan esté activo.');
     }
 
     public function design(Request $request, SellerBenefits $benefits)
     {
         $subscription = $benefits->require($request->user());
-        $data = $request->validate(['theme' => ['required', Rule::in(array_keys(SellerStoreDesign::THEMES))], 'tagline' => ['nullable', 'string', 'max:120'], 'story' => ['nullable', 'string', 'max:2000'], 'layout' => ['required', Rule::in(['clasico', 'compacto'])]]);
+        $data = $request->validate(['theme' => ['required', Rule::in(array_keys(SellerStoreDesign::THEMES))], 'tagline' => ['nullable', 'string', 'max:120'], 'story' => ['nullable', 'string', 'max:6000', function ($attribute, $value, $fail) { if (count(preg_split('/\s+/u', trim($value), -1, PREG_SPLIT_NO_EMPTY)) > 300) { $fail('La historia no debe superar las 300 palabras.'); } }], 'layout' => ['required', Rule::in(['clasico', 'compacto'])]]);
         if ($subscription->plan !== 'pro' && (filled($data['story'] ?? null) || $data['layout'] !== 'clasico')) {
             throw ValidationException::withMessages(['personalizacion' => 'La historia ampliada y el diseño compacto requieren Pro.']);
         }
@@ -84,7 +100,7 @@ class SellerToolsController extends Controller
         }
         SellerStoreDesign::updateOrCreate(['user_id' => $request->user()->id], $data);
 
-        return back()->with('success', 'Personalización guardada. Abre tu tienda para ver el resultado.');
+        return back()->with('success', 'Personalización guardada. Abra su tienda para ver el resultado.');
     }
 
     public function pin(Request $request, Producto $producto, SellerBenefits $benefits)
@@ -103,7 +119,7 @@ class SellerToolsController extends Controller
                 return;
             }
             if ($benefits->reached($subscription, 'pin', $subscription->pinnedProducts()->count())) {
-                throw ValidationException::withMessages(['fijados' => 'Llegaste al límite de productos fijados de tu plan. Quita uno para fijar otro.']);
+                throw ValidationException::withMessages(['fijados' => 'Ha llegado al límite de productos fijados de su plan. Quite uno para fijar otro.']);
             }
             $subscription->pinnedProducts()->attach($producto->getKey());
         });

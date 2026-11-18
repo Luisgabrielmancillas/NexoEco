@@ -34,13 +34,13 @@ class SellerOfferController extends Controller
             User::whereKey($request->user()->id)->lockForUpdate()->firstOrFail();
             $subscription = $benefits->require($request->user());
             if ($offer && $offer->subscription_id !== $subscription->id) {
-                throw ValidationException::withMessages(['oferta' => 'Esta promoción pertenece a un periodo anterior. Crea una nueva para tu plan actual.']);
+                throw ValidationException::withMessages(['oferta' => 'Esta promoción pertenece a un periodo anterior. Crea una nueva para su plan actual.']);
             }
             $request->user()->tiendas()->whereHas('productos', fn ($q) => $q->whereKey($data['id_producto']))->firstOrFail();
             $start = filled($data['starts_at'] ?? null) ? Carbon::createFromFormat('Y-m-d\TH:i', $data['starts_at'], 'America/Mexico_City')->startOfMinute()->utc() : now();
             $end = filled($data['ends_at'] ?? null) ? Carbon::createFromFormat('Y-m-d\TH:i', $data['ends_at'], 'America/Mexico_City')->startOfMinute()->utc() : null;
             if ($start->isFuture() && $subscription->plan !== 'pro') {
-                throw ValidationException::withMessages(['starts_at' => 'Programar una promoción requiere Pro. Con Impulso puedes publicarla ahora.']);
+                throw ValidationException::withMessages(['starts_at' => 'Programar una promoción requiere Pro. Con Impulso puede publicarla ahora.']);
             }
             if ($end && ($end->lessThanOrEqualTo($start) || $end->isPast())) {
                 throw ValidationException::withMessages(['ends_at' => 'El fin debe ser posterior al inicio y a la fecha actual.']);
@@ -50,7 +50,7 @@ class SellerOfferController extends Controller
                 throw ValidationException::withMessages(['oferta' => 'Impulso permite hasta 3 promociones activas. Desactiva una para crear otra.']);
             }
             if ($data['enabled'] && (clone $other)->where('id_producto', $data['id_producto'])->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', $start))->when($end, fn ($q) => $q->where('starts_at', '<', $end))->exists()) {
-                throw ValidationException::withMessages(['id_producto' => 'Este producto ya tiene una promoción en esas fechas. Desactívala o elige otro periodo.']);
+                throw ValidationException::withMessages(['id_producto' => 'Este producto ya tiene una promoción en esas fechas. Desactívela o elija otro periodo.']);
             }
             $fields = array_replace($data, ['starts_at' => $start, 'ends_at' => $end]);
             if ($offer) {

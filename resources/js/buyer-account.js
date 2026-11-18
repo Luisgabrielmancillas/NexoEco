@@ -37,7 +37,7 @@ export function initializeBuyerAccount() {
                 document.body.append(notice);
             }
             const link = notice.querySelector('a');
-            link.textContent = latest?.title || 'Tienes nuevas notificaciones';
+            link.textContent = latest?.title || 'Tiene nuevas notificaciones';
             const destination = new URL(latest?.url || bell.href, window.location.origin);
             link.href = destination.origin === window.location.origin ? destination.href : bell.href;
             notice.hidden = false;
@@ -102,7 +102,7 @@ export function initializeBuyerAccount() {
                     headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
                 });
                 if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
-                    throw new Error([401, 419].includes(response.status) ? 'Tu sesión expiró. Inicia sesión de nuevo para guardar favoritos.' : response.status === 403 ? 'Verifica tu correo para guardar favoritos.' : 'No se pudo actualizar el favorito. Inténtalo de nuevo.');
+                    throw new Error([401, 419].includes(response.status) ? 'Su sesión expiró. Inicie sesión de nuevo para guardar favoritos.' : response.status === 403 ? 'Verifique su correo para guardar favoritos.' : 'No se pudo actualizar el favorito. Inténtelo de nuevo.');
                 }
                 const result = await response.json();
                 matching.forEach((item) => {
@@ -120,7 +120,7 @@ export function initializeBuyerAccount() {
                 }
                 feedback(result.message);
             } catch (error) {
-                feedback(error.message || 'No se pudo actualizar el favorito. Inténtalo de nuevo.');
+                feedback(error.message || 'No se pudo actualizar el favorito. Inténtelo de nuevo.');
             } finally {
                 matching.forEach((item) => { item.querySelector('button').disabled = false; });
             }

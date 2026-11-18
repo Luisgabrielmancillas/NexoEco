@@ -34,7 +34,7 @@ class MercadoPagoConnection
             User::whereKey($user->id)->lockForUpdate()->firstOrFail();
             $previous = $user->mercadoPagoAccount;
             if ($previous && $previous->mp_user_id !== (string) $data['user_id'] && Apartado::where('seller_id', $user->id)->where('provider', 'mercadopago')->exists()) {
-                throw ValidationException::withMessages(['mercadopago' => 'Vuelve a vincular la misma cuenta: hay apartados asociados a ella.']);
+                throw ValidationException::withMessages(['mercadopago' => 'Vuelva a vincular la misma cuenta: hay apartados asociados a ella.']);
             }
             if (MercadoPagoAccount::where('mp_user_id', (string) $data['user_id'])->where('user_id', '!=', $user->id)->exists()) {
                 throw ValidationException::withMessages(['mercadopago' => 'Esta cuenta ya está vinculada a otro vendedor.']);
@@ -50,7 +50,7 @@ class MercadoPagoConnection
     private function validateTokens(array $data): void
     {
         if (empty($data['access_token']) || empty($data['refresh_token']) || empty($data['user_id']) || empty($data['expires_in']) || ! array_key_exists('live_mode', $data)) {
-            throw ValidationException::withMessages(['mercadopago' => 'Mercado Pago no devolvió una conexión válida. Intenta vincular la cuenta de nuevo.']);
+            throw ValidationException::withMessages(['mercadopago' => 'Mercado Pago no devolvió una conexión válida. Intente vincular la cuenta de nuevo.']);
         }
         if ((bool) $data['live_mode'] !== ! (bool) config('mercadopago.sandbox')) {
             throw ValidationException::withMessages(['mercadopago' => 'La cuenta pertenece a otro entorno de Mercado Pago.']);

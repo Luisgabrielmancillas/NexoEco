@@ -28,8 +28,8 @@ document.querySelectorAll('[data-confirm-account-deletion]').forEach((form) => {
     dialog.className = 'app-message-dialog';
     dialog.setAttribute('aria-labelledby', 'delete-account-title');
     dialog.setAttribute('aria-describedby', 'delete-account-description');
-    dialog.innerHTML = `<h2 id="delete-account-title">¿Eliminar tu cuenta definitivamente?</h2>
-        <p id="delete-account-description">Se eliminarán tu cuenta, favoritos y opiniones. Esta acción no se puede deshacer.</p>
+    dialog.innerHTML = `<h2 id="delete-account-title">¿Eliminar su cuenta definitivamente?</h2>
+        <p id="delete-account-description">Se eliminarán su cuenta, favoritos y opiniones. Esta acción no se puede deshacer.</p>
         <div class="app-message-actions"><button type="button" class="buyer-button secondary" data-cancel autofocus>Conservar mi cuenta</button><button type="button" class="buyer-button danger" data-confirm>Eliminar definitivamente</button></div>`;
     document.body.append(dialog);
     let confirmed = false;

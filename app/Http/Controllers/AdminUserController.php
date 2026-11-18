@@ -95,7 +95,7 @@ class AdminUserController extends Controller
         if ($user->id === $request->user()->id) {
             $request->attributes->set('staff_activity_skip', true);
 
-            return back()->with('error', 'No puedes desactivar tu propia cuenta.');
+            return back()->with('error', 'No puede desactivar su propia cuenta.');
         }
         $active = DB::transaction(function () use ($request, $user) {
             $accounts = User::whereIn('id', [$request->user()->id, $user->id])->orderBy('id')->lockForUpdate()->get()->keyBy('id');

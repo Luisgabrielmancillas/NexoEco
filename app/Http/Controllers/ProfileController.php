@@ -60,7 +60,7 @@ class ProfileController extends Controller
     {
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
-        ], ['password.required' => 'Escribe tu contraseña para confirmar.', 'password.current_password' => 'La contraseña no es correcta.']);
+        ], ['password.required' => 'Escriba su contraseña para confirmar.', 'password.current_password' => 'La contraseña no es correcta.']);
 
         $user = $request->user();
 

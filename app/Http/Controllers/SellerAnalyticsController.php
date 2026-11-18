@@ -20,7 +20,7 @@ class SellerAnalyticsController extends Controller
         $from = Carbon::createFromFormat('!Y-m-d', $request->query('from') ?: now('America/Mexico_City')->subDays(29)->toDateString(), 'America/Mexico_City');
         $to = Carbon::createFromFormat('!Y-m-d', $request->query('to') ?: now('America/Mexico_City')->toDateString(), 'America/Mexico_City');
         if ($from->greaterThan($to) || $from->diffInDays($to) > 365 || $to->greaterThan(now('America/Mexico_City')->endOfDay())) {
-            throw ValidationException::withMessages(['fechas' => 'Elige un periodo de hasta 366 días que termine como máximo hoy.']);
+            throw ValidationException::withMessages(['fechas' => 'Elija un periodo de hasta 366 días que termine como máximo hoy.']);
         }
 
         return [$from, $to];

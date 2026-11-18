@@ -26,8 +26,8 @@ test('stale logout from an authenticated tab offers a fresh confirmation without
     $this->actingAs($this->account)->withSession(['_token' => 'current-token'])
         ->post(route('logout'), ['_token' => 'old-token'])
         ->assertStatus(419)->assertViewIs('errors.419')->assertViewHas('logoutRecovery', true)
-        ->assertSee('Confirma el cierre de sesión')->assertSee('value="current-token"', false)
-        ->assertHeader('Cache-Control', 'no-store, private')->assertCookie(config('session.cookie'));
+        ->assertSee('Confirme el cierre de sesión')->assertSee('value="current-token"', false)
+        ->assertHeader('Cache-Control', 'max-age=0, must-revalidate, no-cache, no-store, private')->assertCookie(config('session.cookie'));
     $this->assertAuthenticatedAs($this->account);
 
     $this->post(route('logout'), ['_token' => 'current-token'])->assertRedirect('/');
@@ -37,14 +37,14 @@ test('stale logout from an authenticated tab offers a fresh confirmation without
 
 test('expired or repeated logout with an invalid token returns guests to the home page', function () {
     $this->withSession(['_token' => 'new-session-token'])->post(route('logout'), ['_token' => 'expired-token'])
-        ->assertRedirect('/')->assertHeader('Cache-Control', 'no-store, private');
+        ->assertRedirect('/')->assertHeader('Cache-Control', 'max-age=0, must-revalidate, no-cache, no-store, private');
     $this->assertGuest();
 });
 
 test('other stale forms show an app recovery dialog without repeating the action', function () {
     $this->actingAs($this->account)->withSession(['_token' => 'current-token'])
         ->patch(route('profile.update'), ['_token' => 'old-token', 'name' => 'Cambio no autorizado', 'email' => $this->account->email])
-        ->assertStatus(419)->assertViewHas('logoutRecovery', false)->assertSee('Actualiza tu sesión')
+        ->assertStatus(419)->assertViewHas('logoutRecovery', false)->assertSee('Actualice su sesión')
         ->assertSee('data-session-recovery', false)->assertDontSee('Cerrar sesión');
     expect($this->account->fresh()->name)->toBe('Sesión');
 });
@@ -62,7 +62,7 @@ test('a remembered account receives a persisted session cookie before confirming
     $recaller = $this->account->id.'|remember-token|'.$this->account->getAuthPassword();
     $this->withCookie($guard->getRecallerName(), $recaller)->withSession(['_token' => 'fresh-token'])
         ->post(route('logout'), ['_token' => 'expired-token'])
-        ->assertStatus(419)->assertSee('Confirma el cierre de sesión')
+        ->assertStatus(419)->assertSee('Confirme el cierre de sesión')
         ->assertCookie(config('session.cookie'))->assertSee('value="'.session()->token().'"', false);
     $this->assertAuthenticatedAs($this->account);
     expect($guard->viaRemember())->toBeTrue()->and(session($guard->getName()))->toBe($this->account->id);

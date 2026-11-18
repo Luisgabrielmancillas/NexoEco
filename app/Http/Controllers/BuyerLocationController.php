@@ -18,8 +18,8 @@ class BuyerLocationController extends Controller
             'latitud' => ['nullable', 'required_with:longitud', 'numeric', 'between:-90,90'],
             'longitud' => ['nullable', 'required_with:latitud', 'numeric', 'between:-180,180'],
         ], [
-            'ciudad.required' => 'Escribe tu ciudad o municipio.',
-            'estado.required' => 'Escribe tu estado.',
+            'ciudad.required' => 'Escriba su ciudad o municipio.',
+            'estado.required' => 'Escriba su estado.',
             'codigo_postal.regex' => 'El código postal debe tener 5 dígitos.',
             'max' => 'El campo :attribute es demasiado largo.',
         ]);
@@ -30,9 +30,9 @@ class BuyerLocationController extends Controller
         }
         $label = implode(', ', array_filter([$data['colonia'] ?? null, $data['ciudad']]));
         if ($request->expectsJson()) {
-            return response()->json(['message' => 'Tu ubicación se guardó.', 'label' => $label]);
+            return response()->json(['message' => 'Su ubicación se guardó.', 'label' => $label]);
         }
 
-        return redirect()->route($request->user() ? 'comprador.dashboard' : 'marketplace.index')->with('status', 'Tu ubicación se guardó.');
+        return redirect()->route($request->user() ? 'comprador.dashboard' : 'marketplace.index')->with('status', 'Su ubicación se guardó.');
     }
 }

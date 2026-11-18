@@ -1,5 +1,5 @@
 <dialog id="store-route-dialog" class="store-info-dialog store-route-dialog" aria-labelledby="store-route-title" data-store-dialog>
-    <div class="store-dialog-heading"><div><span class="buyer-eyebrow">Desde tu ubicación guardada</span><h2 id="store-route-title" data-route-title>Cómo llegar a la tienda</h2></div><button type="button" data-dialog-close aria-label="Cerrar ruta"><x-market-icon name="close"/></button></div>
+    <div class="store-dialog-heading"><div><span class="buyer-eyebrow">Desde su ubicación guardada</span><h2 id="store-route-title" data-route-title>Cómo llegar a la tienda</h2></div><button type="button" data-dialog-close aria-label="Cerrar ruta"><x-market-icon name="close"/></button></div>
     <div class="store-dialog-body">
         <p class="route-status" data-route-status role="status" aria-live="polite">Calculando la ruta…</p>
         <div class="route-map" data-route-map role="region" aria-label="Mapa de la ruta a la tienda"></div>

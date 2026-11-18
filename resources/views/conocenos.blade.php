@@ -11,7 +11,7 @@
                 Bienvenido a <strong class="text-primary-600 font-semibold">NexoEco</strong>, la plataforma digital diseñada para transformar la forma en que conectamos con el comercio local en Manzanillo, Colima.
             </p>
             <p>
-                Nuestra misión es impulsar la economía de la comunidad creando un puente directo entre los consumidores y los comercios locales. Queremos facilitar el descubrimiento de productos y servicios de tu entorno, promoviendo un consumo consciente, ágil y seguro que fortalezca el desarrollo de los emprendedores y negocios de nuestra región.
+                Nuestra misión es impulsar la economía de la comunidad creando un puente directo entre los consumidores y los comercios locales. Queremos facilitar el descubrimiento de productos y servicios de su entorno, promoviendo un consumo consciente, ágil y seguro que fortalezca el desarrollo de los emprendedores y negocios de nuestra región.
             </p>
         </div>
     </div>
@@ -25,12 +25,12 @@
             <div class="flex flex-col items-center text-center p-4">
                 <div class="w-40 h-40 mb-4 flex items-center justify-center">
                     <img src="{{ asset('images/tienda-icon.png') }}" 
-                         alt="Explora Tiendas Locales" 
+                         alt="Explore Tiendas Locales"
                          class="max-w-full max-h-full object-contain pointer-events-none select-none">
                 </div>
-                <h3 class="text-base font-bold text-gray-900 mb-1">Encuentra Comercio de Cerca</h3>
+                <h3 class="text-base font-bold text-gray-900 mb-1">Encuentre Comercio de Cerca</h3>
                 <p class="text-sm text-gray-600 max-w-sm">
-                    Descubre la variedad de tiendas, negocios y productos disponibles a pocos pasos de tu hogar.
+                    Descubra la variedad de tiendas, negocios y productos disponibles a pocos pasos de su hogar.
                 </p>
             </div>
 
@@ -43,7 +43,7 @@
                 </div>
                 <h3 class="text-base font-bold text-gray-900 mb-1">Crece como Emprendedor</h3>
                 <p class="text-sm text-gray-600 max-w-sm">
-                    Únete a NexoEco como vendedor y amplía la visibilidad de tu negocio digitalmente.
+                    Únete a NexoEco como vendedor y amplía la visibilidad de su negocio digitalmente.
                 </p>
             </div>
 
@@ -70,7 +70,7 @@
                     </div>
                 </div>
                 <p class="text-sm text-gray-600">
-                    Consulta cómo protegemos tus datos personales, derechos ARCO y el tratamiento de información bancaria.
+                    Consulte cómo protegemos sus datos personales, derechos ARCO y el tratamiento de información bancaria.
                 </p>
                 <button type="button" data-dialog-open="modal-privacidad" class="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary-600">
                     Ver documento en pantalla &rarr;
@@ -92,7 +92,7 @@
                     </div>
                 </div>
                 <p class="text-sm text-gray-600">
-                    Conoce las reglas de la plataforma, condiciones para compradores, vendedores y políticas de uso.
+                    Conozca las reglas de la plataforma, condiciones para compradores, vendedores y políticas de uso.
                 </p>
                 <button type="button" data-dialog-open="modal-terminos" class="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary-600">
                     Ver documento en pantalla &rarr;
@@ -124,8 +124,8 @@
         <div class="flex-1 w-full bg-gray-100">
             <iframe title="Aviso de privacidad de NexoEco" data-map-src="{{ asset('docs/Aviso de privacidad.pdf') }}#toolbar=0" class="w-full h-full border-0">
                 <p class="p-4 text-center text-gray-600">
-                    Tu navegador no soporta la vista previa de PDF. 
-                    <a href="{{ asset('docs/Aviso de privacidad.pdf') }}" target="_blank" class="text-primary-600 no-underline">Haz clic aquí para descargarlo</a>.
+                    Su navegador no soporta la vista previa de PDF.
+                    <a href="{{ asset('docs/Aviso de privacidad.pdf') }}" target="_blank" class="text-primary-600 no-underline">Haga clic aquí para descargarlo</a>.
                 </p>
             </iframe>
         </div>
@@ -159,8 +159,8 @@
         <div class="flex-1 w-full bg-gray-100">
             <iframe title="Términos y condiciones de NexoEco" data-map-src="{{ asset('docs/Terminos_Condiciones_Nexoeco.pdf') }}#toolbar=0" class="w-full h-full border-0">
                 <p class="p-4 text-center text-gray-600">
-                    Tu navegador no soporta la vista previa de PDF. 
-                    <a href="{{ asset('docs/Terminos_Condiciones_Nexoeco.pdf') }}" target="_blank" class="text-primary-600 no-underline">Haz clic aquí para descargarlo</a>.
+                    Su navegador no soporta la vista previa de PDF.
+                    <a href="{{ asset('docs/Terminos_Condiciones_Nexoeco.pdf') }}" target="_blank" class="text-primary-600 no-underline">Haga clic aquí para descargarlo</a>.
                 </p>
             </iframe>
         </div>
@@ -173,5 +173,5 @@
     </div>
 </dialog>
 
-<noscript><p class="p-6">Puedes consultar nuestros documentos directamente: <a class="text-primary-700" href="{{ asset('docs/Aviso de privacidad.pdf') }}">Aviso de privacidad</a> y <a class="text-primary-700" href="{{ asset('docs/Terminos_Condiciones_Nexoeco.pdf') }}">Términos y condiciones</a>.</p></noscript>
+<noscript><p class="p-6">Puede consultar nuestros documentos directamente: <a class="text-primary-700" href="{{ asset('docs/Aviso de privacidad.pdf') }}">Aviso de privacidad</a> y <a class="text-primary-700" href="{{ asset('docs/Terminos_Condiciones_Nexoeco.pdf') }}">Términos y condiciones</a>.</p></noscript>
 @endsection

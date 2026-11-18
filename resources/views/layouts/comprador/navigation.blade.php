@@ -1,8 +1,8 @@
-<nav class="buyer-nav market-side-nav" aria-label="{{ auth()->check() ? 'Navegación del comprador' : 'Navegación del marketplace' }}" data-buyer-nav>
+<nav class="buyer-nav market-side-nav" aria-label="{{ auth()->check() ? 'Navegación del comprador' : 'Navegación del mercado local' }}" data-buyer-nav>
     <div class="nexo-container buyer-nav-inner">
         <div class="buyer-nav-links" id="buyer-navigation-links">
         <div class="market-side-brand"><a href="{{ route(auth()->check() ? 'comprador.dashboard' : 'marketplace.index') }}" class="market-brand"><span class="market-brand-dot"></span>NexoEco</a><button type="button" data-mobile-nav-close aria-label="Cerrar menú"><x-market-icon name="close"/></button></div>
-        <span class="market-side-label">Tu comunidad, cerca</span>
+        <span class="market-side-label">Su comunidad, cerca</span>
         <a href="{{ route(auth()->check() ? 'comprador.dashboard' : 'marketplace.index') }}" class="buyer-nav-link {{ request()->routeIs('comprador.dashboard', 'marketplace.index') ? 'active' : '' }}" @if(request()->routeIs('comprador.dashboard', 'marketplace.index')) aria-current="page" @endif><x-market-icon name="home"/>Inicio</a>
         @auth
         <a href="{{ route('chat.index') }}" class="buyer-nav-link {{ request()->routeIs('chat.*') ? 'active' : '' }}"><x-market-icon name="chat"/>Mis mensajes</a>
@@ -37,7 +37,7 @@
         <a href="{{ route('marketplace.index') }}#tiendas" class="buyer-nav-link"><x-market-icon name="store"/>Explorar tiendas</a>
         <a href="{{ route('marketplace.index') }}#productos" class="buyer-nav-link"><x-market-icon name="bags"/>Ver productos</a>
         <a href="{{ route('conocenos') }}" class="buyer-nav-link"><x-market-icon name="info"/>Conócenos</a>
-        <div class="market-side-guest"><p>Descubre negocios de tu comunidad y guarda tus favoritos.</p><a href="{{ route('login') }}" class="buyer-button">Iniciar sesión</a><a href="{{ route('register') }}" class="buyer-text-link">Crear cuenta</a></div>
+        <div class="market-side-guest"><p>Descubra negocios de su comunidad y guarda sus favoritos.</p><a href="{{ route('login') }}" class="buyer-button">Iniciar sesión</a><a href="{{ route('register') }}" class="buyer-text-link">Crear cuenta</a></div>
         @endauth
         </div>
         <button type="button" class="market-nav-backdrop" data-mobile-nav-close aria-label="Cerrar menú" tabindex="-1"></button>

@@ -25,7 +25,7 @@ class SolicitudVendedorController extends Controller
             report($exception);
 
             return back()->withInput($request->except(['password', 'password_confirmation']))->withErrors([
-                'documentos' => 'No fue posible enviar tu solicitud. Intenta nuevamente.',
+                'documentos' => 'No fue posible enviar su solicitud. Intente nuevamente.',
             ]);
         }
 

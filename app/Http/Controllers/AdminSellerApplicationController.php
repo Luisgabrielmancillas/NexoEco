@@ -56,18 +56,18 @@ class AdminSellerApplicationController extends Controller
 
     public function review(Request $request, SolicitudVendedor $solicitud)
     {
-        $data = $request->validate(['estado' => ['required', 'in:aprobada,requiere_correccion,rechazada'], 'motivo_revision' => ['nullable', 'required_unless:estado,aprobada', 'string', 'min:10', 'max:2000']], ['motivo_revision.required_unless' => 'Explica al usuario qué debe corregir o el motivo del rechazo.', 'motivo_revision.min' => 'Escribe un motivo de al menos 10 caracteres.']);
+        $data = $request->validate(['estado' => ['required', 'in:aprobada,requiere_correccion,rechazada'], 'motivo_revision' => ['nullable', 'required_unless:estado,aprobada', 'string', 'min:10', 'max:2000']], ['motivo_revision.required_unless' => 'Explique al usuario qué debe corregir o el motivo del rechazo.', 'motivo_revision.min' => 'Escriba un motivo de al menos 10 caracteres.']);
         DB::transaction(function () use ($request, $solicitud, $data) {
             $user = $solicitud->usuario()->lockForUpdate()->firstOrFail();
             $application = SolicitudVendedor::lockForUpdate()->findOrFail($solicitud->getKey());
             if (! $application->estaEnRevision()) {
-                throw ValidationException::withMessages(['estado' => 'Esta solicitud ya no está en revisión. Actualiza la página.']);
+                throw ValidationException::withMessages(['estado' => 'Esta solicitud ya no está en revisión. Actualice la página.']);
             }
             if ($data['estado'] === 'aprobada') {
                 $documents = $application->documentos()->get()->keyBy('tipo_documento');
                 foreach (['identificacion_frente', 'constancia_fiscal', 'comprobante_domicilio'] as $type) {
                     if (! isset($documents[$type]) || ! Storage::disk('local')->exists($documents[$type]->ruta_archivo)) {
-                        throw ValidationException::withMessages(['estado' => 'No puedes aprobar la solicitud: faltan documentos obligatorios.']);
+                        throw ValidationException::withMessages(['estado' => 'No puede aprobar la solicitud: faltan documentos obligatorios.']);
                     }
                 }
                 if (! $user->hasVerifiedEmail() || ! $user->activo) {
@@ -76,8 +76,8 @@ class AdminSellerApplicationController extends Controller
                 $user->tipos_usuario()->syncWithoutDetaching([AccountRoles::id('comprador'), AccountRoles::id('vendedor')]);
             }
             $application->update(['estado' => $data['estado'], 'motivo_revision' => $data['motivo_revision'] ?? null, 'id_moderador' => $request->user()->id, 'fecha_revision' => now()]);
-            $title = ['aprobada' => 'Tu cuenta de vendedor fue aprobada', 'requiere_correccion' => 'Necesitamos una corrección en tu solicitud de vendedor', 'rechazada' => 'Tu solicitud de vendedor fue rechazada'][$data['estado']];
-            $user->notify(new BuyerActivityNotification($title, $data['motivo_revision'] ?? 'Ya puedes acceder al panel de vendedor y publicar tus productos.', route($data['estado'] === 'aprobada' ? 'vendedor.dashboard' : 'vendedor.register')));
+            $title = ['aprobada' => 'Su cuenta de vendedor fue aprobada', 'requiere_correccion' => 'Necesitamos una corrección en su solicitud de vendedor', 'rechazada' => 'Su solicitud de vendedor fue rechazada'][$data['estado']];
+            $user->notify(new BuyerActivityNotification($title, $data['motivo_revision'] ?? 'Ya puede acceder al panel de vendedor y publicar sus productos.', route($data['estado'] === 'aprobada' ? 'vendedor.dashboard' : 'vendedor.register')));
         });
 
         $action = ['aprobada' => 'Aprobó una solicitud de vendedor', 'requiere_correccion' => 'Solicitó correcciones al vendedor', 'rechazada' => 'Rechazó una solicitud de vendedor'][$data['estado']];

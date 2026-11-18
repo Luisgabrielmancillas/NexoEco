@@ -147,10 +147,10 @@ test('support persists real tickets and notifies only their owner', function () 
     $this->actingAs($this->buyer)->post(route('comprador.soporte.store'), ['asunto' => 'Consulta sobre tienda', 'mensaje' => 'Necesito ayuda con la información de esta tienda.'])->assertRedirect(route('comprador.soporte', 'contacto'));
     $this->assertDatabaseHas('solicitudes_soporte', ['id_usuario' => $this->buyer->id, 'asunto' => 'Consulta sobre tienda', 'estado' => 'abierta']);
     $this->get(route('comprador.soporte', 'contacto'))->assertOk()->assertSee('Consulta sobre tienda')->assertSee('Recibida');
-    $this->get(route('comprador.notificaciones'))->assertOk()->assertSee('Recibimos tu solicitud de soporte')->assertSee('Marcar todas como leídas');
+    $this->get(route('comprador.notificaciones'))->assertOk()->assertSee('Recibimos su solicitud de soporte')->assertSee('Marcar todas como leídas');
     expect($this->buyer->unreadNotifications()->count())->toBe(1);
     $this->actingAs($this->other)->get(route('comprador.soporte', 'contacto'))->assertOk()->assertDontSee('Consulta sobre tienda');
-    $this->get(route('comprador.notificaciones'))->assertOk()->assertDontSee('Recibimos tu solicitud de soporte');
+    $this->get(route('comprador.notificaciones'))->assertOk()->assertDontSee('Recibimos su solicitud de soporte');
     $this->post(route('comprador.soporte.store'), ['asunto' => '', 'mensaje' => 'corto'])->assertSessionHasErrors(['asunto', 'mensaje']);
     $this->assertDatabaseCount('solicitudes_soporte', 1);
     foreach (['ayuda', 'preguntas-frecuentes'] as $section) {
@@ -204,7 +204,7 @@ test('account form keeps the display name synchronized without granting roles', 
     $this->buyer->refresh();
     expect($this->buyer->name)->toBe('Nombre actualizado')->and($this->buyer->nombre_completo)->toBe('Nombre actualizado')
         ->and($this->buyer->hasVerifiedEmail())->toBeTrue()->and($this->buyer->activo)->toBeTrue()->and($this->buyer->tieneTipo('vendedor'))->toBeFalse();
-    $this->get(route('profile.edit'))->assertOk()->assertSee('Tus datos se actualizaron correctamente.')->assertDontSee('profile-updated');
+    $this->get(route('profile.edit'))->assertOk()->assertSee('Sus datos se actualizaron correctamente.')->assertDontSee('profile-updated');
 });
 
 test('changing email requires verification and rejects an email belonging to another user', function () {
@@ -222,5 +222,5 @@ test('account password change requires the current password and matching confirm
     $this->get(route('profile.edit'))->assertOk()->assertSee('La contraseña actual no es correcta.')->assertSee('Las contraseñas no coinciden.');
     $this->put(route('password.update'), ['current_password' => 'clave-de-prueba', 'password' => 'nueva-clave-123', 'password_confirmation' => 'nueva-clave-123'])->assertSessionHasNoErrors()->assertRedirect(route('profile.edit'));
     expect(\Illuminate\Support\Facades\Hash::check('nueva-clave-123', $this->buyer->fresh()->password))->toBeTrue();
-    $this->get(route('profile.edit'))->assertSee('Tu contraseña se actualizó correctamente.');
+    $this->get(route('profile.edit'))->assertSee('Su contraseña se actualizó correctamente.');
 });

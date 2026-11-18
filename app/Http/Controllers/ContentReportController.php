@@ -15,9 +15,15 @@ class ContentReportController extends Controller
         $data = $request->validate([
             'categoria' => ['required', 'in:contenido_inapropiado,informacion_falsa,spam,otro'],
             'motivo' => ['required', 'string', 'min:10', 'max:2000'],
-        ], ['motivo.min' => 'Describe lo ocurrido con al menos 10 caracteres.']);
-        ReporteContenido::firstOrCreate(['id_usuario' => $request->user()->id, 'tipo' => $tipo, 'id_contenido' => $model->getKey()], $data);
+        ], ['motivo.min' => 'Describa lo ocurrido con al menos 10 caracteres.']);
+        \Illuminate\Support\Facades\DB::transaction(function () use ($request, $tipo, $model, $data) {
+            $report = ReporteContenido::firstOrCreate(['id_usuario' => $request->user()->id, 'tipo' => $tipo, 'id_contenido' => $model->getKey()], $data);
+            $report = ReporteContenido::whereKey($report->id)->lockForUpdate()->firstOrFail();
+            if ($report->estado === 'resuelto') {
+                $report->forceFill($data + ['estado' => 'abierto', 'respuesta' => null, 'id_moderador' => null, 'fecha_resolucion' => null])->save();
+            }
+        });
 
-        return back()->with('status', 'Tu reporte se envió al equipo de moderación. Podrás recibir la respuesta en tus notificaciones.');
+        return back()->with('status', 'Su reporte se envió al equipo de moderación. Podrá recibir la respuesta en sus notificaciones.');
     }
 }

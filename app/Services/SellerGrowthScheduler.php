@@ -27,7 +27,7 @@ class SellerGrowthScheduler
                         || app(SellerBenefits::class)->subscription($apartado->seller)?->plan !== 'pro') {
                         return;
                     }
-                    $apartado->seller->notify(new BuyerActivityNotification('Recordatorio de apartado', 'Revisa el seguimiento de '.$apartado->producto_nombre.'. Este recordatorio no cambia el estado del anticipo.', route('vendedor.apartados.index', ['apartado' => $apartado->id]), ['event' => 'apartado.reminder', 'apartado_id' => $apartado->id]));
+                    $apartado->seller->notify(new BuyerActivityNotification('Recordatorio de apartado', 'Revise el seguimiento de '.$apartado->producto_nombre.'. Este recordatorio no cambia el estado del anticipo.', route('vendedor.apartados.index', ['apartado' => $apartado->id]), ['event' => 'apartado.reminder', 'apartado_id' => $apartado->id]));
                     $apartado->update(['reminded_at' => now()]);
                 });
             });

@@ -42,7 +42,7 @@ class SellerProductController extends Controller
         }
 
         if (! array_key_exists($tienda->giro ?? '', config('store-categories'))) {
-            return redirect()->route('vendedor.tienda.edit')->with('success', 'Selecciona el giro de tu tienda antes de publicar productos.');
+            return redirect()->route('vendedor.tienda.edit')->with('success', 'Seleccione el giro de su tienda antes de publicar productos.');
         }
 
         return view('vendedor.productos.form', ['tienda' => $tienda, 'producto' => null, 'categorias' => $this->categories($tienda)]);
@@ -53,7 +53,7 @@ class SellerProductController extends Controller
         abort_unless($producto->tienda->id_vendedor === $request->user()->id, 403);
 
         if (! array_key_exists($producto->tienda->giro ?? '', config('store-categories'))) {
-            return redirect()->route('vendedor.tienda.edit')->with('success', 'Selecciona el giro de tu tienda antes de editar productos.');
+            return redirect()->route('vendedor.tienda.edit')->with('success', 'Seleccione el giro de su tienda antes de editar productos.');
         }
 
         return view('vendedor.productos.form', ['tienda' => $producto->tienda, 'producto' => $producto, 'categorias' => $this->categories($producto->tienda)]);
@@ -84,8 +84,8 @@ class SellerProductController extends Controller
     {
         $creating = ! $producto;
         $request->validate(['creation_token' => [$creating ? 'required' : 'nullable', 'uuid']], [
-            'creation_token.required' => 'Abre de nuevo el formulario de producto para continuar.',
-            'creation_token.uuid' => 'El formulario no es válido. Abre de nuevo la página de creación.',
+            'creation_token.required' => 'Abra de nuevo el formulario de producto para continuar.',
+            'creation_token.uuid' => 'El formulario no es válido. Abra de nuevo la página de creación.',
         ]);
         $creationCode = 'NE-'.$tienda->getKey().'-'.$request->input('creation_token');
         if ($creating && $tienda->productos()->withTrashed()->where('codigo_producto', $creationCode)->exists()) {
@@ -96,21 +96,18 @@ class SellerProductController extends Controller
             'descripcion' => ['required', 'string', 'max:5000'],
             'precio' => ['required', 'numeric', 'min:0.01', 'max:99999999.99', 'decimal:0,2'],
             'apartados_activos' => ['sometimes', 'boolean'],
-            'apartado_monto' => ['exclude_unless:apartados_activos,1', 'required', 'numeric', 'min:0.01', 'lt:precio', 'decimal:0,2'],
+            'apartado_monto' => ['nullable', 'numeric', 'in:0'],
             'apartado_condiciones' => ['exclude_unless:apartados_activos,1', 'required', 'string', 'max:3000'],
             'id_categoria' => ['required', 'integer', Rule::in($this->categories($tienda)->modelKeys())],
             'imagen' => [$producto ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:min_width=64,min_height=64,max_width=6000,max_height=6000'],
         ], [
-            'id_categoria.required' => 'Selecciona una subcategoría para el producto.',
-            'id_categoria.in' => 'Selecciona una subcategoría que corresponda al giro de tu tienda.',
+            'id_categoria.required' => 'Seleccione una subcategoría para el producto.',
+            'id_categoria.in' => 'Seleccione una subcategoría que corresponda al giro de su tienda.',
             'apartado_monto.required' => 'Indica el anticipo para permitir apartados.',
             'apartado_monto.lt' => 'El anticipo debe ser menor que el precio del producto.',
-            'apartado_condiciones.required' => 'Explica las condiciones antes de activar los apartados.',
+            'apartado_condiciones.required' => 'Explique las condiciones antes de activar los apartados.',
         ]);
         $uploaded = null;
-        if ($request->boolean('apartados_activos') && ! app(\App\Services\MercadoPagoConnection::class)->available($request->user()->mercadoPagoAccount()->first())) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['apartados_activos' => 'Conecta tu cuenta de Mercado Pago desde Apartados recibidos antes de activar esta opción.']);
-        }
         try {
             DB::transaction(function () use ($request, $media, $tienda, &$producto, &$uploaded, $data, $creating, $creationCode) {
                 Tienda::whereKey($tienda->getKey())->lockForUpdate()->firstOrFail();
@@ -122,7 +119,7 @@ class SellerProductController extends Controller
                 $fields = ['nombre_producto' => $data['nombre_producto'], 'descripcion' => $data['descripcion'], 'precio' => $data['precio'], 'id_categoria' => $category];
                 $fields += [
                     'apartados_activos' => $request->boolean('apartados_activos'),
-                    'apartado_monto' => $data['apartado_monto'] ?? null,
+                    'apartado_monto' => 0,
                     'apartado_condiciones' => $data['apartado_condiciones'] ?? null,
                 ];
                 if ($request->hasFile('imagen')) {
@@ -150,6 +147,6 @@ class SellerProductController extends Controller
         }
         // Gallery files remain available while referenced by historical galleries.
 
-        return redirect()->route('vendedor.productos.index')->with('success', 'El producto se guardó y ya aparece en el marketplace.');
+        return redirect()->route('vendedor.productos.index')->with('success', 'El producto se guardó y ya aparece en el mercado local.');
     }
 }

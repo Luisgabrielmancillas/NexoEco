@@ -300,8 +300,8 @@
                     </h1>
 
                     <p class="seller-request-description">
-                        Antes de habilitar tu tienda necesitamos
-                        verificar algunos datos. Mientras tanto tu
+                        Antes de habilitar su tienda necesitamos
+                        verificar algunos datos. Mientras tanto su
                         cuenta seguirá funcionando como comprador.
                     </p>
 
@@ -319,13 +319,13 @@
                         <div class="request-status">
 
                             <div class="request-status-title">
-                                ⏳ Tu solicitud está en revisión
+                                ⏳ Su solicitud está en revisión
                             </div>
 
                             <div class="request-status-text">
-                                Recibimos tus datos y documentos.
+                                Recibimos sus datos y documentos.
                                 Un moderador de NexoEco los revisará.
-                                Mientras esperas puedes seguir comprando
+                                Mientras esperas puede seguir comprando
                                 normalmente.
                             </div>
 
@@ -352,11 +352,11 @@
                         <div class="request-status">
 
                             <div class="request-status-title">
-                                ✅ Tu solicitud fue aprobada
+                                ✅ Su solicitud fue aprobada
                             </div>
 
                             <div class="request-status-text">
-                                Tu cuenta ya fue aprobada para vender
+                                Su cuenta ya fue aprobada para vender
                                 dentro de NexoEco.
                             </div>
 
@@ -375,7 +375,7 @@
                             </div>
 
                             <div class="request-status-text">
-                                Tu solicitud no fue aprobada.
+                                Su solicitud no fue aprobada.
 
                                 @if ($solicitud->motivo_revision)
 
@@ -407,7 +407,7 @@
 
                                     {{
                                         $solicitud->motivo_revision
-                                        ?: 'Revisa tus datos y vuelve a enviar la solicitud.'
+                                        ?: 'Revise sus datos y vuelva a enviar la solicitud.'
                                     }}
 
                                 </div>
@@ -568,8 +568,8 @@
                                 </h2>
 
                                 <div class="request-security">
-                                    🔒 Tus documentos son privados y no
-                                    aparecerán en tu perfil público.
+                                    🔒 Sus documentos son privados y no
+                                    aparecerán en su perfil público.
                                     Solo se utilizarán para el proceso
                                     de revisión de vendedor.
                                 </div>

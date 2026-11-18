@@ -32,7 +32,7 @@ class ProductChatController extends Controller
     {
         $seller = $producto->tienda->user;
         abort_unless($seller && $seller->activo && $seller->tieneTipo('vendedor'), 404);
-        abort_if($seller->id === $request->user()->id, 403, 'No puedes iniciar un chat contigo mismo.');
+        abort_if($seller->id === $request->user()->id, 403, 'No puede iniciar un chat con usted mismo.');
         $chat = DB::transaction(function () use ($request, $producto, $seller) {
             Producto::whereKey($producto->getKey())->lockForUpdate()->firstOrFail();
             $existing = ProductChat::where('id_producto', $producto->getKey())->where('buyer_id', $request->user()->id)->first();
@@ -95,7 +95,7 @@ class ProductChatController extends Controller
     {
         $this->authorizeChat($request, $chat);
         $data = $request->validate(['body' => ['required', 'string', 'max:5000']], [
-            'body.required' => 'Escribe un mensaje antes de enviarlo.',
+            'body.required' => 'Escriba un mensaje antes de enviarlo.',
             'body.string' => 'El mensaje debe contener texto.',
             'body.max' => 'El mensaje debe contener como máximo 5000 caracteres.',
         ]);
