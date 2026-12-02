@@ -27,6 +27,17 @@ use App\Http\Controllers\TipoUsuarioController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/pagina/mensajes', [\App\Http\Controllers\SiteMessageController::class, 'index'])->middleware('throttle:60,1')->name('site-messages.index');
+Route::post('/pagina/mensajes/{siteMessage}/visto', [\App\Http\Controllers\SiteMessageController::class, 'seen'])->middleware('throttle:60,1')->name('site-messages.seen');
+Route::prefix('admin/pagina/{kind}')->whereIn('kind', ['announcement', 'notice'])->middleware(['auth', 'verified', 'administrator'])->name('admin.site-messages.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\AdminSiteMessageController::class, 'index'])->name('index');
+    Route::get('/crear', [\App\Http\Controllers\AdminSiteMessageController::class, 'create'])->name('create');
+    Route::post('/', [\App\Http\Controllers\AdminSiteMessageController::class, 'save'])->name('store');
+    Route::get('/{siteMessage}/editar', [\App\Http\Controllers\AdminSiteMessageController::class, 'edit'])->name('edit');
+    Route::put('/{siteMessage}', [\App\Http\Controllers\AdminSiteMessageController::class, 'save'])->name('update');
+    Route::delete('/{siteMessage}', [\App\Http\Controllers\AdminSiteMessageController::class, 'destroy'])->name('destroy');
+});
+
 Route::post('/mercadopago/webhook', [\App\Http\Controllers\ApartadoController::class, 'webhook'])
     ->middleware('throttle:120,1')->name('mercadopago.webhook');
 

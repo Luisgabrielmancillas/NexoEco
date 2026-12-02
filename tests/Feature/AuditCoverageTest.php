@@ -59,9 +59,6 @@ test('all marketplace workspaces render with isolated realistic audit data', fun
     $add('administrador', 'admin.productos.show', [$product]);
     $add('administrador', 'admin.tiendas.show', [$shop]);
     foreach (['productos', 'tiendas'] as $tipo) $add('administrador', 'admin.catalogo', compact('tipo'));
-    $add('administrador', 'tipos-usuario.index');
-    $add('administrador', 'tipos-usuario.create');
-    foreach (['tipos-usuario.show', 'tipos-usuario.edit'] as $name) $add('administrador', $name, [TiposUsuario::first()]);
     $add('sin-verificar', 'verification.notice');
     $add('vendedor-nuevo', 'vendedor.tienda.create');
     $add('vendedor-nuevo', 'vendedor.herramientas.index');

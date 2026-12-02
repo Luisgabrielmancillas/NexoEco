@@ -36,6 +36,5 @@
     </section>
 </main>
 
-@include('marketplace.partials.seller-invitation')
 
 @endsection

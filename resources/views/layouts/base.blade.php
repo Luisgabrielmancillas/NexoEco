@@ -272,6 +272,9 @@
 </head>
 
 <body class="nexo-site @yield('body-class')">
+    @if(request()->routeIs('marketplace.index', 'comprador.dashboard', 'vendedor.dashboard') && !auth()->user()?->tieneAlgunTipo(['administrador', 'moderador']))
+        @include('marketplace.partials.site-messages')
+    @endif
     @yield('site-header')
     <div class="site-content" id="main-content" tabindex="-1">
         @yield('content')

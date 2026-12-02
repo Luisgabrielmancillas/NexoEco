@@ -63,10 +63,10 @@ test('role edits cannot bypass the administrator limit or remove the administrat
     $role = TiposUsuario::where('nombre_tipo', 'Moderador')->firstOrFail();
     $moderator = User::create(['name' => 'Moderador', 'email' => 'mod@example.test', 'password' => 'Clave-segura-123!', 'activo' => true]);
     $moderator->tipos_usuario()->attach($role);
-    $this->actingAs($this->admin)->put(route('tipos-usuario.update', $role), ['nombre_tipo' => 'ADMINISTRADOR'])->assertSessionHasErrors('nombre_tipo');
+    $this->actingAs($this->admin)->put(route('tipos-usuario.update', $role), ['nombre_tipo' => 'ADMINISTRADOR'])->assertForbidden();
     expect($moderator->tieneTipo('administrador'))->toBeFalse()->and($role->fresh()->nombre_tipo)->toBe('Moderador');
     $adminRole = TiposUsuario::where('nombre_tipo', 'Administrador')->firstOrFail();
-    $this->put(route('tipos-usuario.update', $adminRole), ['nombre_tipo' => 'otro'])->assertSessionHasErrors('nombre_tipo');
+    $this->put(route('tipos-usuario.update', $adminRole), ['nombre_tipo' => 'otro'])->assertForbidden();
     $this->put(route('admin.users.update', $this->buyer), ['name' => $this->buyer->name, 'email' => $this->buyer->email, 'rol' => 'administrador'])->assertSessionHasNoErrors();
     expect($this->buyer->tieneTipo('administrador'))->toBeFalse()->and(app(AdministratorLimit::class)->count())->toBe(3);
 });

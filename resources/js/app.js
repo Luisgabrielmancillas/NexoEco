@@ -1,4 +1,6 @@
 import './bootstrap';
+import './site-messages';
+import '../css/admin-site-messages.css';
 import '../css/floating-support.css';
 import { initializeSellerInvitation } from './seller-invitation';
 import './store-usability';

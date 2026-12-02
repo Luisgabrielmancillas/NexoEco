@@ -11,22 +11,19 @@ beforeEach(function () {
     $this->admin->tipos_usuario()->attach($type);
 });
 
-test('role management renders every resource view and preserves its backend protections', function () {
-    $this->actingAs($this->admin)->get(route('tipos-usuario.index'))->assertOk()->assertSee('Tipos de cuenta');
-    $this->get(route('tipos-usuario.create'))->assertOk()->assertSee('Crear tipo de cuenta');
-    $this->post(route('tipos-usuario.store'), ['nombre_tipo' => 'Cuenta de auditoría'])->assertRedirect(route('tipos-usuario.index'));
-    $type = TiposUsuario::where('nombre_tipo', 'Cuenta de auditoría')->firstOrFail();
-    $this->get(route('tipos-usuario.show', $type))->assertOk()->assertSee('Confirmar eliminación');
-    $this->get(route('tipos-usuario.edit', $type))->assertOk()->assertSee('Cuenta de auditoría');
-    $this->put(route('tipos-usuario.update', $type), ['nombre_tipo' => 'Cuenta temporal'])->assertRedirect(route('tipos-usuario.index'));
-    expect($type->fresh()->nombre_tipo)->toBe('Cuenta temporal');
-    $this->delete(route('tipos-usuario.destroy', $type))->assertRedirect(route('tipos-usuario.index'));
-    $this->assertDatabaseMissing('tipos_usuario', ['id_tipo_usuario' => $type->getKey()]);
-    $assigned = $this->admin->tipos_usuario()->first();
-    $this->delete(route('tipos-usuario.destroy', $assigned))->assertSessionHas('error');
-    $this->assertDatabaseHas('tipos_usuario', ['id_tipo_usuario' => $assigned->getKey()]);
+test('role management is disabled even for administrators', function () {
+    $this->actingAs($this->admin);
+    $role = $this->admin->tipos_usuario()->first();
+    foreach (['index', 'create'] as $action) $this->get(route('tipos-usuario.'.$action))->assertForbidden();
+    foreach (['show', 'edit'] as $action) $this->get(route('tipos-usuario.'.$action, $role))->assertForbidden();
+    $this->post(route('tipos-usuario.store'), ['nombre_tipo' => 'Nuevo rol'])->assertForbidden();
+    $this->put(route('tipos-usuario.update', $role), ['nombre_tipo' => 'Otro rol'])->assertForbidden();
+    $this->patch(route('tipos-usuario.update', $role), ['nombre_tipo' => 'Otro rol'])->assertForbidden();
+    $this->delete(route('tipos-usuario.destroy', $role))->assertForbidden();
+    expect(TiposUsuario::count())->toBe(1);
+    expect($role->fresh()->nombre_tipo)->toBe('administrador');
+    $this->get(route('administrador.dashboard'))->assertOk()->assertDontSee('Tipos de cuenta');
 });
-
 test('public plans use configured prices and do not promise an unimplemented free trial', function () {
     $this->get(route('vender'))->assertOk()->assertSee(config('subscriptions.plans.impulso.price'))
         ->assertSee(config('subscriptions.plans.pro.price'))->assertSee('Impulso')->assertSee('Pro')
