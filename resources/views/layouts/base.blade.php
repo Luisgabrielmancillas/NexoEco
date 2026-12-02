@@ -52,6 +52,8 @@
                 BlinkMacSystemFont,
                 "Segoe UI",
                 sans-serif;
+                letter-spacing: 0.045em; 
+                word-spacing: 0.10em;
         }
 
         a {
